@@ -65,7 +65,18 @@ export function ProjectMarquee<T extends MarqueeItem>({
 }: ProjectMarqueeProps<T>) {
   const level = useMotionLevel(motion);
 
-  const ids = data.map((item) => item.id);
+  // While the pointer is over the strip or focus is inside it, new items
+  // wait (as in Activity Feed): a card that changes as you reach for it is
+  // a bug, and swapping a slot's content would pull focus out of it.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const holding = (pauseOnHover && hovered) || focused;
+  const [held, setHeld] = useState<T[] | null>(null);
+  if (holding && !held) setHeld(data);
+  if (!holding && held) setHeld(null);
+  const shown = held ?? data;
+
+  const ids = shown.map((item) => item.id);
   const signature = ids.join("|");
   const [seen, setSeen] = useState<Seen>({
     signature,
@@ -90,8 +101,6 @@ export function ProjectMarquee<T extends MarqueeItem>({
   const drifts = level === "full" && !size.fits && size.copy > 0;
 
   const [stopped, setStopped] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(true);
   const paused = stopped || (pauseOnHover && hovered) || focused || !inView;
 
@@ -176,21 +185,30 @@ export function ProjectMarquee<T extends MarqueeItem>({
     });
   }
 
+  // Slots are keyed by position, and each item's content by its id. An
+  // update then replaces the content inside slots and never moves a slot
+  // element, so with a constant count and fixed-width items it is no layout
+  // shift at all; the anchoring above keeps what is on screen still.
   const items = (hidden: boolean) =>
-    data.map((item) => (
+    shown.map((item, index) => (
       <li
-        key={item.id}
+        key={`slot-${index}`}
         data-id={hidden ? undefined : item.id}
         className="k-marquee__item"
-        data-new={seen.fresh[item.id] ? "" : undefined}
         onFocus={hidden ? undefined : () => reveal(item.id)}
       >
-        {seen.fresh[item.id] ? (
-          <span key={seen.updates} className="k-marquee__new">
-            <span className="k-sr-only">new</span>
-          </span>
-        ) : null}
-        {renderItem(item)}
+        <span
+          key={item.id}
+          className="k-marquee__content"
+          data-new={seen.fresh[item.id] ? "" : undefined}
+        >
+          {seen.fresh[item.id] ? (
+            <span key={seen.updates} className="k-marquee__new">
+              <span className="k-sr-only">new</span>
+            </span>
+          ) : null}
+          {renderItem(item)}
+        </span>
       </li>
     ));
 
@@ -202,8 +220,6 @@ export function ProjectMarquee<T extends MarqueeItem>({
       data-tone={tone}
       data-drifts={drifts ? "" : undefined}
       data-paused={paused ? "" : undefined}
-      role="region"
-      aria-label={label}
       style={
         {
           height,
@@ -219,6 +235,12 @@ export function ProjectMarquee<T extends MarqueeItem>({
       <div
         ref={viewport}
         className="k-marquee__viewport"
+        // The strip is the labelled region. When it is a still row it
+        // scrolls by hand, so it takes focus: keyboard users can then scroll
+        // it with the arrow keys even when its items hold nothing focusable.
+        role="region"
+        aria-label={label}
+        tabIndex={drifts ? undefined : 0}
         onPointerEnter={() => setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         onFocus={() => setFocused(true)}

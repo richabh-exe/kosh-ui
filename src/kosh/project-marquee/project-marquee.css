@@ -28,6 +28,11 @@
     transparent
   );
 }
+.k-marquee__viewport:focus-visible {
+  /* Inside the box: the soft edges mask anything drawn outside it. */
+  outline: 2px solid var(--k-ink);
+  outline-offset: -2px;
+}
 /* Calm modes: a still row the visitor scrolls by hand. */
 .k-marquee:not([data-drifts]) .k-marquee__viewport {
   overflow-x: auto;
@@ -76,7 +81,12 @@
   align-items: center;
   scroll-snap-align: start;
 }
-.k-marquee__item[data-new] {
+.k-marquee__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.k-marquee__content[data-new] {
   animation: k-marquee-in var(--k-dur-fade) linear;
 }
 @keyframes k-marquee-in {
