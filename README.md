@@ -4,17 +4,17 @@
 
 Kosh (कोश, Hindi for "treasury" or "lexicon") is a library of _expressive data components_ for React: numbers, chips, rings and sparklines that show real data and animate every change in it.
 
-This repository holds the free part of Kosh under the MIT licence: the motion core and four components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://kosh-hazel.vercel.app**.
+This repository holds the free part of Kosh under the MIT licence: the motion core and four components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
 | Item          | What it does                                                                                                      | Docs                                                                 |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `motion-core` | Tokens, `KoshProvider`, `useMotionLevel`, `useSpringValue`, `useEntrance`, `MotionSwitch` and the CSS motion rules | [/docs/motion](https://kosh-hazel.vercel.app/docs/motion)            |
-| Flow Number   | Only the digits that changed roll. They flash the signal colour when the number rose, a muted colour when it fell | [/components/flow-number](https://kosh-hazel.vercel.app/components/flow-number) |
-| Delta Chip    | A chip for a signed change. When the direction reverses, the arrow turns over and the background cross-fades      | [/components/delta-chip](https://kosh-hazel.vercel.app/components/delta-chip)   |
-| Fill Ring     | Progress toward a goal. The arc fills with an overshoot and bursts once at the goal                                | [/components/fill-ring](https://kosh-hazel.vercel.app/components/fill-ring)     |
-| Live Spark    | A sparkline for a value that keeps arriving. A new point slides in and the line moves along                        | [/components/live-spark](https://kosh-hazel.vercel.app/components/live-spark)   |
+| `motion-core` | Tokens, `KoshProvider`, `useMotionLevel`, `useSpringValue`, `useEntrance`, `MotionSwitch` and the CSS motion rules | [/docs/motion](https://koshui.dev/docs/motion)            |
+| Flow Number   | Only the digits that changed roll. They flash the signal colour when the number rose, a muted colour when it fell | [/components/flow-number](https://koshui.dev/components/flow-number) |
+| Delta Chip    | A chip for a signed change. When the direction reverses, the arrow turns over and the background cross-fades      | [/components/delta-chip](https://koshui.dev/components/delta-chip)   |
+| Fill Ring     | Progress toward a goal. The arc fills with an overshoot and bursts once at the goal                                | [/components/fill-ring](https://koshui.dev/components/fill-ring)     |
+| Live Spark    | A sparkline for a value that keeps arriving. A new point slides in and the line moves along                        | [/components/live-spark](https://koshui.dev/components/live-spark)   |
 
 Every component needs `motion-core`. Delta Chip and Fill Ring also use Flow Number. Installing a component brings what it needs.
 
@@ -63,18 +63,18 @@ Merge this entry into the app's `components.json`. The components name their dep
 
 ```json
 {
-  "registries": { "@kosh": "https://kosh-hazel.vercel.app/r/{name}.json" }
+  "registries": { "@kosh": "https://koshui.dev/r/{name}.json" }
 }
 ```
 
 Then add the core and the components you want:
 
 ```powershell
-npx shadcn@latest add https://kosh-hazel.vercel.app/r/motion-core.json
+npx shadcn@latest add https://koshui.dev/r/motion-core.json
 ```
 
 ```powershell
-npx shadcn@latest add https://kosh-hazel.vercel.app/r/flow-number.json
+npx shadcn@latest add https://koshui.dev/r/flow-number.json
 ```
 
 `delta-chip`, `fill-ring` and `live-spark` install the same way.
@@ -158,7 +158,7 @@ pnpm typecheck
 pnpm registry:build
 ```
 
-`pnpm registry:build` runs `shadcn build` and writes one self-contained JSON file per item to `public/r/`. Serve that folder from your own host if you would rather not install from kosh-hazel.vercel.app, and change the `@kosh` URL to match.
+`pnpm registry:build` runs `shadcn build` and writes one self-contained JSON file per item to `public/r/`. Serve that folder from your own host if you would rather not install from koshui.dev, and change the `@kosh` URL to match.
 
 ## Licence
 

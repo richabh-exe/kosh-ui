@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "kosh",
-  "homepage": "https://kosh-hazel.vercel.app",
+  "homepage": "https://koshui.dev",
   "items": [
     {
       "name": "motion-core",

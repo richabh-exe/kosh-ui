@@ -4,7 +4,7 @@
   "private": true,
   "description": "Kosh: expressive data components for React. The motion core and four free components, installed as source through a shadcn registry.",
   "license": "MIT",
-  "homepage": "https://kosh-hazel.vercel.app",
+  "homepage": "https://koshui.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/richabh-exe/kosh-ui.git"
