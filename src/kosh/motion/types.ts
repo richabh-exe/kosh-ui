@@ -13,7 +13,7 @@ export type MotionPreference = MotionLevel | "auto";
 export type KoshTone = "ink" | "signal" | "muted";
 
 /**
- * The one API shape every Kosh component shares.
+ * The one API shape every Kosh UI component shares.
  * TData is the component's own data type.
  */
 export interface KoshComponentProps<TData> {

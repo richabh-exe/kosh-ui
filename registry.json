@@ -7,7 +7,7 @@
       "name": "motion-core",
       "type": "registry:lib",
       "title": "Motion core",
-      "description": "The Kosh motion switch: design and motion tokens, KoshProvider, the useMotionLevel, useSpringValue and useEntrance hooks, MotionSwitch and the CSS data-motion rules. Every Kosh component depends on it.",
+      "description": "The Kosh UI motion switch: design and motion tokens, KoshProvider, the useMotionLevel, useSpringValue and useEntrance hooks, MotionSwitch and the CSS data-motion rules. Every Kosh UI component depends on it.",
       "dependencies": ["motion"],
       "files": [
         {

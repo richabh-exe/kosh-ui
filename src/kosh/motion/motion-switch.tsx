@@ -78,7 +78,7 @@ export function MotionSwitch({ className }: { className?: string }) {
             title={
               enabled
                 ? undefined
-                : "Your system asks for reduced motion. Kosh never overrides it."
+                : "Your system asks for reduced motion. Kosh UI never overrides it."
             }
             tabIndex={checked || (!hydrated && option === "full") ? 0 : -1}
             className="k-switch__option"

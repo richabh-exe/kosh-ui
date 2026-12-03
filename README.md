@@ -1,10 +1,10 @@
-# Kosh कोश
+# Kosh UI कोश
 
 **Data has a pulse.**
 
-Kosh (कोश, Hindi for "treasury" or "lexicon") is a library of _expressive data components_ for React: numbers, chips, rings and sparklines that show real data and animate every change in it.
+Kosh UI is a library of _expressive data components_ for React: numbers, chips, rings and sparklines that show real data and animate every change in it. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh under the MIT licence: the motion core and four components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and four components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -18,7 +18,7 @@ This repository holds the free part of Kosh under the MIT licence: the motion co
 
 Every component needs `motion-core`. Delta Chip and Fill Ring also use Flow Number. Installing a component brings what it needs.
 
-The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed and Story Card). They are not in this repository, and this licence does not cover them.
+The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed and Story Card), sold as Kosh UI Pro. They are not in this repository, and this licence does not cover them.
 
 ## Five rules
 

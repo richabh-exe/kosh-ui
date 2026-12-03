@@ -1,7 +1,7 @@
 /*
  * Flow Number. CSS layer: transitions and keyframes on transform and opacity.
  *
- * Two conventions, shared by every Kosh component:
+ * Two conventions, shared by every Kosh UI component:
  *  1. The base style is the final state. Keyframes describe how to arrive.
  *  2. Movement is multiplied by --k-move (1 at full, 0 at reduced and none).
  *

@@ -1,7 +1,7 @@
 /*
- * Kosh design and motion tokens.
+ * Kosh UI design and motion tokens.
  *
- * Everything a component needs to look and move like Kosh is a CSS custom
+ * Everything a component needs to look and move like Kosh UI is a CSS custom
  * property here, so components work in plain CSS as well as in React, and a
  * project can re-theme them by overriding these variables on any ancestor.
  * The TypeScript mirror for Motion (springs, durations in seconds) lives in
