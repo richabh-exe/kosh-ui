@@ -20,7 +20,12 @@ import {
 } from "./preference-store";
 import { MotionReadyContext } from "./motion-ready";
 import type { MotionLevel, MotionPreference } from "./types";
-import { calmest, KoshMotionContext, useMotionLevel } from "./use-motion-level";
+import {
+  calmest,
+  KoshMotionContext,
+  KoshServerMotionContext,
+  useMotionLevel,
+} from "./use-motion-level";
 import { useHydrated } from "./use-reduced-motion";
 
 interface MotionControl {
@@ -85,11 +90,13 @@ export function KoshProvider({
   const app = calmest(motion, stored) ?? "auto";
 
   return (
-    <KoshMotionContext.Provider value={app}>
-      <MotionControlContext.Provider value={control}>
-        <MotionBridge>{children}</MotionBridge>
-      </MotionControlContext.Provider>
-    </KoshMotionContext.Provider>
+    <KoshServerMotionContext.Provider value={motion}>
+      <KoshMotionContext.Provider value={app}>
+        <MotionControlContext.Provider value={control}>
+          <MotionBridge>{children}</MotionBridge>
+        </MotionControlContext.Provider>
+      </KoshMotionContext.Provider>
+    </KoshServerMotionContext.Provider>
   );
 }
 

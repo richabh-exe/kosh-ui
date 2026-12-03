@@ -3,7 +3,12 @@ export type { KoshProviderProps } from "./kosh-provider";
 export { MotionReadyContext, usePlainMotion } from "./motion-ready";
 export { MotionScript } from "./motion-script";
 export { MotionSwitch } from "./motion-switch";
-export { calmest, KoshMotionContext, useMotionLevel } from "./use-motion-level";
+export {
+  calmest,
+  KoshMotionContext,
+  KoshServerMotionContext,
+  useMotionLevel,
+} from "./use-motion-level";
 export { useHydrated, useReducedMotion } from "./use-reduced-motion";
 export { useSpringValue } from "./use-spring-value";
 export { useEntrance } from "./use-entrance";

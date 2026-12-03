@@ -1,0 +1,131 @@
+/*
+ * Project Marquee. CSS layer: one linear CSS animation moves the track by
+ * half its width (one copy), forever. project-marquee.tsx measures, pauses,
+ * and keeps the strip from jumping when the items change.
+ */
+
+.k-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--k-tone, var(--k-ink));
+}
+
+.k-marquee__viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Items arrive and leave through soft edges, not a hard cut. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+/* Calm modes: a still row the visitor scrolls by hand. */
+.k-marquee:not([data-drifts]) .k-marquee__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.k-marquee__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+/* At full motion, with too few items to fill the strip: centred and still. */
+.k-marquee[data-motion="full"]:not([data-drifts]) .k-marquee__track {
+  margin-inline: auto;
+}
+.k-marquee[data-drifts] .k-marquee__track {
+  animation: k-marquee-drift var(--k-marquee-duration) linear infinite;
+  animation-direction: var(--k-marquee-direction, normal);
+  will-change: transform;
+}
+/* Paused keeps the position; play resumes from it. */
+.k-marquee[data-paused] .k-marquee__track {
+  animation-play-state: paused;
+}
+@keyframes k-marquee-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Each copy ends with one gap, so two copies tile seamlessly. */
+.k-marquee__copy {
+  display: flex;
+  align-items: center;
+  gap: var(--k-marquee-gap);
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--k-marquee-gap) 0 0;
+  list-style: none;
+}
+.k-marquee__item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  scroll-snap-align: start;
+}
+.k-marquee__item[data-new] {
+  animation: k-marquee-in var(--k-dur-fade) linear;
+}
+@keyframes k-marquee-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* "Just arrived": a signal dot for newFor ms, fading out over its last
+ * moments. Signal means "just changed", as everywhere. */
+.k-marquee__new {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-marquee-new var(--k-marquee-new-for, 8000ms) linear;
+}
+@keyframes k-marquee-new {
+  0%,
+  97% {
+    opacity: 1;
+  }
+}
+
+.k-marquee__steps {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.k-marquee__control {
+  flex: none;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-radius-pill);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.k-marquee__control:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 2px;
+}

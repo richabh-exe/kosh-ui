@@ -1,0 +1,122 @@
+/*
+ * Gauge. Spring layer: one spring in gauge.tsx turns the needle and flips
+ * the ticks it crosses. This file is the layout, the tick styles, the target
+ * flash and the "reduced" fade.
+ *
+ * The box is 200 × 124 in the SVG's units, scaled to --k-gauge-size. The
+ * arc's centre is at (100, 110): the needle's pivot below uses the same
+ * numbers as percentages of the box.
+ */
+
+.k-gauge {
+  position: relative;
+  width: var(--k-gauge-size, 200px);
+  max-width: 100%;
+  aspect-ratio: 200 / 124;
+  color: var(--k-tone, var(--k-ink));
+}
+
+.k-gauge__dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.k-gauge__off line,
+.k-gauge__on line {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.k-gauge__off line {
+  stroke: var(--k-gauge-track, var(--k-line-strong));
+}
+/* Lit ticks change opacity only, written by the spring at "full". At
+ * "reduced" the spring jumps, so the fade is a CSS transition instead. */
+.k-gauge__on line {
+  stroke: var(--k-gauge-lit, var(--k-tone, var(--k-ink)));
+}
+.k-gauge[data-motion="reduced"] .k-gauge__on line {
+  transition: opacity var(--k-dur-fade) linear;
+}
+
+.k-gauge__target {
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+/* Crossing the target upwards: a signal flash on the target tick. */
+.k-gauge__flash {
+  stroke: var(--k-signal);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: k-gauge-flash var(--k-dur-fade) var(--k-ease-out);
+}
+@keyframes k-gauge-flash {
+  from {
+    opacity: 0.9;
+  }
+}
+
+/* Zone names: marked by longer ticks and a word, never by colour. */
+.k-gauge__zone {
+  fill: var(--k-ink-2);
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+
+/* The needle: an arm from the pivot to just past the arc, pointing left at
+ * the minimum and turned clockwise by value × 180°. Only the arm's outer end
+ * is drawn, so it rides the ticks and never crosses the number. */
+.k-gauge__arm {
+  position: absolute;
+  top: calc(110 / 124 * 100%);
+  right: 50%;
+  width: calc(94 / 200 * 100%);
+  height: 0;
+  transform-origin: 100% 0;
+  pointer-events: none;
+}
+.k-gauge__needle {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: calc(38 / 94 * 100%);
+  height: 4px;
+  border-radius: 4px;
+  background: var(--k-gauge-needle, var(--k-tone, var(--k-ink)));
+}
+/* A round inner end, so the needle reads as a pointer, not one more tick. */
+.k-gauge__needle::after {
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: inherit;
+  content: "";
+}
+
+.k-gauge__center {
+  position: absolute;
+  right: 0;
+  bottom: 3%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: calc(var(--k-gauge-size, 200px) * 0.15);
+  font-weight: 650;
+  line-height: 1;
+}
+.k-gauge__label {
+  color: var(--k-ink-2);
+  font-size: max(11px, calc(var(--k-gauge-size, 200px) * 0.055));
+  font-weight: 500;
+}

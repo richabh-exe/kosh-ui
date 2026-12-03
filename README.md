@@ -2,9 +2,9 @@
 
 **Data has a pulse.**
 
-Kosh UI is a library of _expressive data components_ for React: numbers, chips, rings and sparklines that show real data and animate every change in it. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
+Kosh UI is a library of _expressive data components_ for React: numbers, chips, rings, rankings, gauges and charts that show real data and animate every change in it. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and four components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and eleven components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -15,8 +15,15 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Delta Chip    | A chip for a signed change. When the direction reverses, the arrow turns over and the background cross-fades      | [/components/delta-chip](https://koshui.dev/components/delta-chip)   |
 | Fill Ring     | Progress toward a goal. The arc fills with an overshoot and bursts once at the goal                                | [/components/fill-ring](https://koshui.dev/components/fill-ring)     |
 | Live Spark    | A sparkline for a value that keeps arriving. A new point slides in and the line moves along                        | [/components/live-spark](https://koshui.dev/components/live-spark)   |
+| Rank List | A leaderboard. Rows slide to their new ranks, the numbers roll, and the row that climbed is marked | [/components/rank-list](https://koshui.dev/components/rank-list) |
+| Gauge | A value inside a range. A needle springs to it and the ticks light up as it passes them | [/components/gauge](https://koshui.dev/components/gauge) |
+| Split Bar | Parts of a whole in one bar. Every boundary moves on one spring, so the parts always fill it | [/components/split-bar](https://koshui.dev/components/split-bar) |
+| Unit Chart | A count drawn one dot per unit. New units pop in, removed ones fade | [/components/unit-chart](https://koshui.dev/components/unit-chart) |
+| Kinetic Headline | A headline whose words are data. Only the words that changed move | [/components/kinetic-headline](https://koshui.dev/components/kinetic-headline) |
+| Glow Backdrop | Light that follows a value and pulses on update. WebGL only at full motion, only once visible | [/components/glow-backdrop](https://koshui.dev/components/glow-backdrop) |
+| Project Marquee | A drifting strip that never jumps on update, always pauses, and is a still row at reduced motion | [/components/project-marquee](https://koshui.dev/components/project-marquee) |
 
-Every component needs `motion-core`. Delta Chip and Fill Ring also use Flow Number. Installing a component brings what it needs.
+Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar and Unit Chart also use Flow Number. Installing a component brings what it needs.
 
 The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed and Story Card), sold as Kosh UI Pro. They are not in this repository, and this licence does not cover them.
 
@@ -135,7 +142,7 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core and the four components
+registry.json                  registry manifest: motion-core and the eleven components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
 src/kosh/<name>/<name>.tsx|css one folder per component
 ```

@@ -1,0 +1,187 @@
+/*
+ * Unit Chart. CSS layer: every dot is a plain element, and its pop, fade and
+ * cooling signal are keyframes here, keyed by data attributes. No React
+ * state per dot, no animation library.
+ */
+
+.k-units {
+  --k-units-dot: 10px;
+  --k-units-gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--k-tone, var(--k-ink));
+}
+
+.k-units__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 4px;
+  column-gap: 10px;
+}
+.k-units__count {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.k-units__label {
+  color: var(--k-ink-2);
+  font-size: 0.9375rem;
+}
+.k-units__scale {
+  position: relative;
+  flex-basis: 100%;
+  isolation: isolate;
+  color: var(--k-ink-2);
+  font-family: var(--k-font-mono, ui-monospace, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+}
+/* The scale changed: every dot means something new. A signal tint behind
+ * the caption says so, then cools (opacity only). */
+.k-units__scale[data-changed]::after {
+  position: absolute;
+  z-index: -1;
+  inset: -2px auto -2px -4px;
+  width: calc(100% + 8px);
+  max-width: 18em;
+  border-radius: 3px;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-units-tint var(--k-dur-cool) linear;
+  content: "";
+}
+@keyframes k-units-tint {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* The grid reserves `capacity` dots from first paint. */
+.k-units__grid {
+  display: grid;
+  grid-auto-rows: var(--k-units-dot);
+  grid-template-columns: repeat(var(--k-units-columns), var(--k-units-dot));
+  align-content: start;
+  gap: var(--k-units-gap);
+  height: calc(
+    var(--k-units-rows) * (var(--k-units-dot) + var(--k-units-gap)) -
+      var(--k-units-gap)
+  );
+}
+.k-units__grid[data-rescaled] {
+  animation: k-units-regrid var(--k-dur-fade) linear;
+}
+@keyframes k-units-regrid {
+  from {
+    opacity: 0;
+  }
+}
+
+.k-units__dot {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--k-units-dot);
+  height: var(--k-units-dot);
+  border-radius: 50%;
+}
+.k-units[data-shape="square"] .k-units__dot {
+  border-radius: 2px;
+}
+.k-units__dot[data-state="filled"],
+.k-units__dot[data-state="partial"],
+.k-units__dot[data-state="leaving"] {
+  background: var(--k-units-fill, var(--k-tone, var(--k-ink)));
+}
+/* Units still to go, up to the goal: an outline, not just a paler fill. */
+.k-units__dot[data-state="empty"] {
+  border: 1.5px solid var(--k-line-strong);
+}
+/* The last, unfinished unit: a smaller dot, drawn once (never animated). */
+.k-units__dot[data-state="partial"] {
+  transform: scale(var(--k-units-part));
+}
+
+/* A unit arrives: the same pop as a logged day in Streak Heatmap, because it
+ * is the same event. Two names, so a dot that pops again restarts. */
+.k-units__dot[data-pop="0"] {
+  animation: k-units-pop-a var(--k-dur-pop) var(--k-ease-out)
+    var(--k-units-delay, 0ms);
+}
+.k-units__dot[data-pop="1"] {
+  animation: k-units-pop-b var(--k-dur-pop) var(--k-ease-out)
+    var(--k-units-delay, 0ms);
+}
+@keyframes k-units-pop-a {
+  40% {
+    transform: scale(calc(1 + 0.28 * var(--k-move)));
+  }
+  72% {
+    transform: scale(calc(1 - 0.06 * var(--k-move)));
+  }
+}
+@keyframes k-units-pop-b {
+  40% {
+    transform: scale(calc(1 + 0.28 * var(--k-move)));
+  }
+  72% {
+    transform: scale(calc(1 - 0.06 * var(--k-move)));
+  }
+}
+/* At "reduced" nothing scales: a new unit fades in instead. */
+.k-units[data-motion="reduced"] .k-units__dot[data-pop] {
+  animation-name: k-units-in;
+  animation-duration: var(--k-dur-fade);
+}
+@keyframes k-units-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Signal on the new units, cooling to ink: a layer's opacity, never a
+ * colour transition. */
+.k-units__fresh {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-units-cool var(--k-dur-cool) linear var(--k-units-delay, 0ms)
+    both;
+}
+@keyframes k-units-cool {
+  from {
+    opacity: 1;
+  }
+}
+
+/* A unit removed: it fades out. A correction is not an event, so no pop and
+ * no signal. */
+.k-units__dot[data-state="leaving"] {
+  opacity: 0;
+  animation: k-units-out var(--k-dur-fade) linear;
+}
+@keyframes k-units-out {
+  from {
+    opacity: 1;
+  }
+}
+
+/* The entrance (off screen at load, "full" only): dots fill in reading
+ * order, the whole grid in 900 ms however many there are. */
+.k-units[data-enter="armed"] .k-units__dot {
+  opacity: 0;
+}
+.k-units[data-enter="in"] .k-units__dot {
+  animation: k-units-enter 420ms var(--k-ease-out) var(--k-units-delay, 0ms)
+    both;
+}
+@keyframes k-units-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

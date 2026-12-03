@@ -1,0 +1,125 @@
+/*
+ * Rank List. Motion layer: rows are placed and moved by springs in
+ * rank-list.tsx (y = rank × rowHeight). This file is the layout, the share
+ * bars (a CSS transition on scaleX), the climb flash and the climb mark.
+ */
+
+.k-ranks {
+  position: relative;
+  width: 100%;
+  /* The height is limit × rowHeight, set inline: reserved from first paint.
+   * A row entering from below or leaving past the last slot is clipped. */
+  overflow: clip;
+  border-radius: var(--k-radius-md);
+  background: var(--k-ranks-surface, var(--k-surface));
+  color: var(--k-tone, var(--k-ink));
+}
+.k-ranks__rows {
+  position: relative;
+  height: 100%;
+}
+
+/* Every row starts at the top. Its place is a transform. Rows are opaque, so
+ * a climber passing over another row hides it cleanly instead of mixing two
+ * lines of text. */
+.k-ranks__row {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 14px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--k-line);
+  background: var(--k-ranks-surface, var(--k-surface));
+  isolation: isolate;
+}
+
+.k-ranks__place {
+  color: var(--k-ink-3);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+.k-ranks__who {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+.k-ranks__label {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-ranks__meta {
+  overflow: hidden;
+  color: var(--k-ink-2);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-ranks__value {
+  font-weight: 650;
+  text-align: right;
+}
+
+/* "▲2": up two places since the last update. Small accent text, so the deep
+ * signal (6.5:1). It stays until the next update; only its arrival fades. */
+.k-ranks__climb {
+  min-width: 3ch;
+  color: var(--k-signal-deep);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-align: right;
+}
+.k-ranks__climb > span {
+  animation: k-ranks-fade-in var(--k-dur-fade) linear;
+}
+@keyframes k-ranks-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The climber's flash: a signal tint behind the row's text, for as long as
+ * the slide takes. Behind, not over, so the row stays readable while it
+ * moves. Opacity only. */
+.k-ranks__flash {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-ranks-flash var(--k-dur-slide) var(--k-ease-out);
+}
+@keyframes k-ranks-flash {
+  from {
+    opacity: 0.2;
+  }
+}
+
+/* Share of the top value, drawn along the row's bottom edge. It grows with
+ * scaleX from the left, never with width. A CSS transition retargets from
+ * wherever it is, and --k-move makes it jump at "reduced". */
+.k-ranks__track {
+  position: absolute;
+  right: 14px;
+  /* On the row's bottom edge, clear of the meta line. */
+  bottom: 0;
+  left: 14px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: var(--k-radius-pill);
+  pointer-events: none;
+}
+.k-ranks__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--k-ranks-bar, var(--k-level-2));
+  transform-origin: left center;
+  transition: transform calc(var(--k-dur-spring) * var(--k-move))
+    var(--k-spring-settle);
+}

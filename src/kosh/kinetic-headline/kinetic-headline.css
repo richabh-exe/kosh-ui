@@ -1,0 +1,111 @@
+/*
+ * Kinetic Headline. CSS layer: kinetic-headline.tsx diffs the words and
+ * measures; every movement is a keyframe here, multiplied by --k-move so
+ * "reduced" keeps the fades and drops the travel.
+ */
+
+.k-kinetic {
+  position: relative;
+  /* Reserve `lines` lines, so text that fits them never shifts the page. */
+  min-height: calc(var(--kh-lines, 1) * 1lh);
+  color: var(--k-tone, var(--k-ink));
+}
+
+.k-kinetic__unit {
+  position: relative;
+  display: inline-block;
+}
+.k-kinetic[data-split="letter"] .k-kinetic__unit {
+  white-space: pre;
+}
+
+/* Kept units: FLIP. They start where they were (--kh-dx, --kh-dy, written
+ * just before paint) and slide home. Two names, so each update restarts. */
+.k-kinetic__unit[data-flip="0"] {
+  animation: k-kinetic-flip-a var(--k-dur-slide) var(--k-spring-slide);
+}
+.k-kinetic__unit[data-flip="1"] {
+  animation: k-kinetic-flip-b var(--k-dur-slide) var(--k-spring-slide);
+}
+@keyframes k-kinetic-flip-a {
+  from {
+    transform: translate(
+      calc(var(--kh-dx, 0px) * var(--k-move)),
+      calc(var(--kh-dy, 0px) * var(--k-move))
+    );
+  }
+}
+@keyframes k-kinetic-flip-b {
+  from {
+    transform: translate(
+      calc(var(--kh-dx, 0px) * var(--k-move)),
+      calc(var(--kh-dy, 0px) * var(--k-move))
+    );
+  }
+}
+
+/* New units rise in, 30 ms apart. */
+.k-kinetic__unit[data-new] {
+  animation: k-kinetic-in 300ms var(--k-spring-settle) var(--kh-delay, 0ms) both;
+}
+@keyframes k-kinetic-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.35em * var(--k-move)));
+  }
+}
+
+/* The new words carry signal, cooling to ink: a stacked copy's opacity,
+ * never a colour transition. */
+.k-kinetic__fresh {
+  position: absolute;
+  inset: 0;
+  color: var(--k-signal);
+  white-space: pre;
+  opacity: 0;
+  animation: k-kinetic-cool var(--k-dur-cool) linear var(--kh-delay, 0ms) both;
+}
+@keyframes k-kinetic-cool {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Units that left: drawn once more where they stood, out of the flow. */
+.k-kinetic__exits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.k-kinetic__exit {
+  position: absolute;
+  white-space: pre;
+  opacity: 0;
+  animation: k-kinetic-out 200ms var(--k-ease-out);
+}
+@keyframes k-kinetic-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(-0.35em * var(--k-move)));
+  }
+}
+
+/* The entrance (off screen at load, "full" only): units rise in, 40 ms
+ * apart. Never applied to a headline that was visible at load. */
+.k-kinetic[data-enter="armed"] .k-kinetic__unit {
+  opacity: 0;
+}
+.k-kinetic[data-enter="in"] .k-kinetic__unit {
+  animation: k-kinetic-rise 420ms var(--k-spring-settle) var(--kh-delay, 0ms)
+    both;
+}
+@keyframes k-kinetic-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(0.5em * var(--k-move)));
+  }
+}

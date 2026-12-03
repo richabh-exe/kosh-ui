@@ -169,6 +169,145 @@
           "target": "kosh/live-spark/live-spark.css"
         }
       ]
+    },
+    {
+      "name": "rank-list",
+      "type": "registry:component",
+      "title": "Rank List",
+      "description": "A leaderboard for values that keep changing. Rows slide to their new ranks, the numbers roll, and the row that climbed is marked.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@kosh/motion-core", "@kosh/flow-number"],
+      "files": [
+        {
+          "path": "src/kosh/rank-list/rank-list.tsx",
+          "type": "registry:file",
+          "target": "kosh/rank-list/rank-list.tsx"
+        },
+        {
+          "path": "src/kosh/rank-list/rank-list.css",
+          "type": "registry:file",
+          "target": "kosh/rank-list/rank-list.css"
+        }
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "A value inside a range. A needle springs to the new value with a small overshoot, and the ticks light up as it passes them.",
+      "registryDependencies": ["@kosh/motion-core", "@kosh/flow-number"],
+      "files": [
+        {
+          "path": "src/kosh/gauge/gauge.tsx",
+          "type": "registry:file",
+          "target": "kosh/gauge/gauge.tsx"
+        },
+        {
+          "path": "src/kosh/gauge/gauge.css",
+          "type": "registry:file",
+          "target": "kosh/gauge/gauge.css"
+        }
+      ]
+    },
+    {
+      "name": "split-bar",
+      "type": "registry:component",
+      "title": "Split Bar",
+      "description": "Parts of a whole in one bar. When the shares change, the boundaries slide; a new part grows from its edge and a removed one shrinks away.",
+      "registryDependencies": ["@kosh/motion-core", "@kosh/flow-number"],
+      "files": [
+        {
+          "path": "src/kosh/split-bar/split-bar.tsx",
+          "type": "registry:file",
+          "target": "kosh/split-bar/split-bar.tsx"
+        },
+        {
+          "path": "src/kosh/split-bar/split-bar.css",
+          "type": "registry:file",
+          "target": "kosh/split-bar/split-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "unit-chart",
+      "type": "registry:component",
+      "title": "Unit Chart",
+      "description": "A count you can see, one dot per unit. New units pop in at the end of the grid and removed ones fade out.",
+      "registryDependencies": ["@kosh/motion-core", "@kosh/flow-number"],
+      "files": [
+        {
+          "path": "src/kosh/unit-chart/unit-chart.tsx",
+          "type": "registry:file",
+          "target": "kosh/unit-chart/unit-chart.tsx"
+        },
+        {
+          "path": "src/kosh/unit-chart/unit-chart.css",
+          "type": "registry:file",
+          "target": "kosh/unit-chart/unit-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "project-marquee",
+      "type": "registry:component",
+      "title": "Project Marquee",
+      "description": "A strip of items drifting sideways that never jumps when they change, always has a pause control, and becomes a still row at reduced motion.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/project-marquee/project-marquee.tsx",
+          "type": "registry:file",
+          "target": "kosh/project-marquee/project-marquee.tsx"
+        },
+        {
+          "path": "src/kosh/project-marquee/project-marquee.css",
+          "type": "registry:file",
+          "target": "kosh/project-marquee/project-marquee.css"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-headline",
+      "type": "registry:component",
+      "title": "Kinetic Headline",
+      "description": "A headline whose words are data. When the text changes, only the words that changed move: old ones lift out, new ones rise in, the rest slide to their places.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/kinetic-headline/kinetic-headline.tsx",
+          "type": "registry:file",
+          "target": "kosh/kinetic-headline/kinetic-headline.tsx"
+        },
+        {
+          "path": "src/kosh/kinetic-headline/kinetic-headline.css",
+          "type": "registry:file",
+          "target": "kosh/kinetic-headline/kinetic-headline.css"
+        }
+      ]
+    },
+    {
+      "name": "glow-backdrop",
+      "type": "registry:component",
+      "title": "Glow Backdrop",
+      "description": "An ambient backdrop driven by a value: its light follows the level and each update sends a pulse. WebGL only at full motion and only when visible; a static layer otherwise.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/glow-backdrop/glow-backdrop.tsx",
+          "type": "registry:file",
+          "target": "kosh/glow-backdrop/glow-backdrop.tsx"
+        },
+        {
+          "path": "src/kosh/glow-backdrop/glow-backdrop.css",
+          "type": "registry:file",
+          "target": "kosh/glow-backdrop/glow-backdrop.css"
+        },
+        {
+          "path": "src/kosh/glow-backdrop/glow-shader.ts",
+          "type": "registry:file",
+          "target": "kosh/glow-backdrop/glow-shader.ts"
+        }
+      ]
     }
   ]
 }

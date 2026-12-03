@@ -1,0 +1,106 @@
+/*
+ * Glow Backdrop. The static layer here is the server render, the "reduced"
+ * and "none" versions, and the fallback when WebGL is missing: a soft radial
+ * light whose strength is an opacity. At "full" the canvas from
+ * glow-shader.ts fades in over it, drawing the same light from the same
+ * level, so nothing jumps.
+ */
+
+.k-glow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--k-canvas);
+  color: var(--k-tone, var(--k-ink));
+}
+.k-glow[data-surface="night"] {
+  background: var(--k-night);
+  color: var(--k-night-ink);
+}
+
+.k-glow__static {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+/* Neutral light: surface white fading into canvas. Signal is never the
+ * resting light; it only marks a change (the flash and the pulse). */
+.k-glow__light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 80% at 50% 40%,
+    var(--k-surface),
+    transparent 70%
+  );
+  opacity: var(--k-glow-level);
+  transition: opacity var(--k-dur-fade) linear;
+}
+.k-glow[data-surface="night"] .k-glow__light {
+  background: radial-gradient(
+    ellipse 70% 80% at 50% 40%,
+    color-mix(in srgb, var(--k-night-ink) 18%, transparent),
+    transparent 70%
+  );
+}
+/* The calm pulse: a signal glow at the point of change, fading in place. */
+.k-glow__flash {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--k-signal) 35%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  animation: k-glow-flash var(--k-dur-fade) var(--k-ease-out);
+}
+@keyframes k-glow-flash {
+  from {
+    opacity: 1;
+  }
+}
+
+.k-glow__canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.k-glow[data-ready] .k-glow__canvas {
+  opacity: 1;
+  transition: opacity var(--k-dur-enter) var(--k-ease-out);
+}
+
+.k-glow__content {
+  position: relative;
+  z-index: 1;
+}
+
+.k-glow__control {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--k-line-strong);
+  border-radius: var(--k-radius-pill);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.k-glow__control:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 2px;
+}

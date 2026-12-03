@@ -1,0 +1,132 @@
+/*
+ * Split Bar. Spring layer: one spring in split-bar.tsx moves every edge.
+ * This file is the bar, the fills, the gaps, the flash and the legend.
+ *
+ * Segments are full-width layers moved with translateX(start) and scaled
+ * with scaleX(width) from the left, so they carry no radius or border of
+ * their own (scaleX would squash it). The bar's radius rounds the ends, and
+ * the gaps are separate 2 px lines that only ever translate.
+ */
+
+.k-split {
+  width: 100%;
+  color: var(--k-tone, var(--k-ink));
+}
+
+.k-split__bar {
+  position: relative;
+  overflow: clip;
+  border-radius: 6px;
+  /* The empty remainder when `total` is more than the sum. */
+  background: var(--k-split-track, var(--k-line));
+}
+.k-split__segment,
+.k-split__gap {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Fills: the data ramp, then lilac-deep and quiet ink. Signal is never a
+ * fill: it only flashes on change. */
+[data-fill="0"] {
+  background: var(--k-split-fill-1, var(--k-level-4));
+}
+[data-fill="1"] {
+  background: var(--k-split-fill-2, var(--k-level-3));
+}
+[data-fill="2"] {
+  background: var(--k-split-fill-3, var(--k-level-2));
+}
+[data-fill="3"] {
+  background: var(--k-split-fill-4, var(--k-level-1));
+}
+[data-fill="4"] {
+  background: var(--k-split-fill-5, var(--k-lilac-deep));
+}
+[data-fill="5"] {
+  background: var(--k-split-fill-6, var(--k-ink-3));
+}
+[data-fill="ink"] {
+  background: var(--k-ink);
+}
+
+.k-split__gap::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--k-split-gap, var(--k-surface));
+  content: "";
+}
+
+/* A segment that grew: a signal flash, scaled with the segment. */
+.k-split__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-split-flash var(--k-dur-fade) var(--k-ease-out);
+}
+@keyframes k-split-flash {
+  from {
+    opacity: 0.9;
+  }
+}
+
+/* The legend: real text, in data order. Its rows are reserved (see the
+ * inline min-height), so a new category never pushes the page down. */
+.k-split__legend {
+  display: grid;
+  grid-auto-rows: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  column-gap: 24px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.k-split__item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+.k-split__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.k-split__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-split__value {
+  font-weight: 600;
+}
+.k-split__share {
+  min-width: 5ch;
+  color: var(--k-ink-2);
+  text-align: right;
+}
+.k-split__item[data-new] {
+  animation: k-split-fade-in var(--k-dur-fade) linear;
+}
+.k-split__item[data-leaving] {
+  opacity: 0;
+  animation: k-split-fade-out var(--k-dur-fade) linear;
+}
+@keyframes k-split-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes k-split-fade-out {
+  from {
+    opacity: 1;
+  }
+}
