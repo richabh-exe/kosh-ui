@@ -98,3 +98,63 @@
     transform: translateX(101%);
   }
 }
+
+/* ---- Inspect (the `inspect` prop) ----------------------------------------
+ * Pointing along the line, or arrowing once it has focus, rings the nearest
+ * point and shows its value. The ring pops in once per point (it is keyed
+ * by the point), scaled by --k-move, so at reduced it only fades in. The
+ * tip sits above a low point and below a high one, so it stays inside the
+ * chart's own box and its clip. */
+.k-spark:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 4px;
+  border-radius: var(--k-radius-xs);
+}
+.k-spark__probe {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.k-spark__ring {
+  --size: calc(var(--k-spark-dot, 8px) + 4px);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  box-sizing: border-box;
+  border: 2px solid var(--k-ink);
+  border-radius: 50%;
+  background: var(--k-surface);
+  animation: k-spark-ring var(--k-dur-fast) var(--k-ease-out);
+}
+@keyframes k-spark-ring {
+  from {
+    opacity: 0;
+    transform: scale(calc(1 - 0.5 * var(--k-move)));
+  }
+}
+.k-spark__tip {
+  position: absolute;
+  bottom: 10px;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--k-radius-sm);
+  background: var(--k-ink);
+  color: var(--k-canvas);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.k-spark__tip[data-side="below"] {
+  top: 10px;
+  bottom: auto;
+}
+.k-spark__tip[data-align="start"] {
+  translate: 0 0;
+}
+.k-spark__tip[data-align="end"] {
+  translate: calc(-100% + 6px) 0;
+}

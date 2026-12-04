@@ -119,6 +119,8 @@ export function SplitBar({
   enter = false,
 }: SplitBarProps) {
   const level = useMotionLevel(motion);
+  // The share being pointed at, by its segment or its legend row.
+  const [pointed, setPointed] = useState<string | null>(null);
   const [entrance, phase] = useEntrance<HTMLDivElement>(enter, level);
 
   const shares = group(data, maxSegments);
@@ -274,6 +276,13 @@ export function SplitBar({
   const rows = Math.ceil((maxSegments + 1) / 2);
   const all = [...seen.shares, ...seen.gone];
 
+  // Only a share that is still in the data can be inspected.
+  const inspected =
+    pointed && seen.shares.some((s) => s.id === pointed) ? pointed : null;
+  const point = (id: string, leaving: boolean) =>
+    leaving ? undefined : () => setPointed(id);
+  const unpoint = () => setPointed(null);
+
   const fillOf = (id: string) =>
     id === highlight ? "ink" : String(seen.fills[id] ?? 0);
 
@@ -285,6 +294,7 @@ export function SplitBar({
       data-tone={tone}
       role="group"
       aria-label={label}
+      data-inspecting={inspected ? "" : undefined}
     >
       <div
         className="k-split__bar"
@@ -293,11 +303,15 @@ export function SplitBar({
       >
         {all.map((s) => {
           const at = seen.mountedAt[s.id] ?? { start: 0, width: 0 };
+          const leaving = seen.gone.some((g) => g.id === s.id);
           return (
             <span
               key={s.id}
               className="k-split__segment"
               data-fill={fillOf(s.id)}
+              data-active={inspected === s.id ? "" : undefined}
+              onPointerEnter={point(s.id, leaving)}
+              onPointerLeave={unpoint}
               ref={(el) => {
                 const node = nodes.current.get(s.id) ?? {
                   seg: null,
@@ -352,6 +366,9 @@ export function SplitBar({
               // A row on its way out is not part of the data any more.
               aria-hidden={leaving ? true : undefined}
               data-leaving={leaving ? "" : undefined}
+              data-active={inspected === s.id ? "" : undefined}
+              onPointerEnter={point(s.id, leaving)}
+              onPointerLeave={unpoint}
               data-new={
                 seen.updates > 0 && seen.mountedAt[s.id]?.width === 0
                   ? ""

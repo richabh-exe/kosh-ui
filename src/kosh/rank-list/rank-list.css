@@ -123,3 +123,31 @@
   transition: transform calc(var(--k-dur-spring) * var(--k-move))
     var(--k-spring-settle);
 }
+
+/* ---- Inspect: point at a row to read it against the others --------------
+ * The other rows' text and bars fade back and the pointed row's share bar
+ * thickens, so its share of the top value reads at a glance. Motion owns
+ * each row's transform and opacity (its place), so this styles the row's
+ * children, never the row. Every value is already printed, so this is a
+ * pointer convenience: keyboard and screen-reader users get the same
+ * numbers from the rows and the list. Devices without hover skip it. */
+.k-ranks__row > :not(.k-ranks__flash) {
+  transition: opacity var(--k-dur-fast) linear;
+}
+/* Same specificity as the rule above, so it must list both transitions. */
+.k-ranks__row > .k-ranks__track {
+  transform-origin: center bottom;
+  transition:
+    opacity var(--k-dur-fast) linear,
+    scale calc(var(--k-dur-fast) * var(--k-move)) var(--k-ease-out);
+}
+@media (hover: hover) {
+  .k-ranks__rows:has(> .k-ranks__row:hover)
+    > .k-ranks__row:not(:hover)
+    > :not(.k-ranks__flash) {
+    opacity: 0.4;
+  }
+  .k-ranks__row:hover .k-ranks__track {
+    scale: 1 calc(1 + 1.5 * var(--k-move));
+  }
+}

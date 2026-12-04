@@ -5,6 +5,9 @@ import {
   useEffectEvent,
   useRef,
   useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react";
 import * as m from "motion/react-m";
@@ -34,6 +37,13 @@ export interface LiveSparkProps extends KoshComponentProps<number[]> {
    * is revealed from left to right as it scrolls into view. Default false.
    */
   enter?: boolean;
+  /**
+   * Inspect a point: pointing along the line, or arrowing once it has
+   * focus, rings the nearest point and shows its value. Default true.
+   */
+  inspect?: boolean;
+  /** Text for an inspected point. Default: the value as given. */
+  formatValue?: (value: number) => string;
 }
 
 interface Seen {
@@ -133,6 +143,8 @@ export function LiveSpark({
   showLast = true,
   label,
   enter = false,
+  inspect = true,
+  formatValue = String,
 }: LiveSparkProps) {
   const level = useMotionLevel(motion);
   const plain = usePlainMotion(level);
@@ -262,6 +274,72 @@ export function LiveSpark({
           ? "down"
           : "steady";
 
+  // ---- Inspect: one point at a time, by pointer or by arrow keys ---------
+  // State holds the point's absolute index, so a point being read slides
+  // along with the line as new ones arrive, and is let go when it leaves.
+  const [inspected, setInspected] = useState<{
+    index: number;
+    via: "pointer" | "key";
+  } | null>(null);
+  const base = Math.max(0, lastIndex - (visible - 1));
+  const firstVisible = Math.max(seen.offset, lastIndex - (visible - 1));
+  const probe =
+    inspect &&
+    inspected &&
+    inspected.index >= firstVisible &&
+    inspected.index <= lastIndex
+      ? inspected
+      : null;
+  const probeValue = probe ? data[probe.index - seen.offset] : undefined;
+  const readout = probeValue === undefined ? "" : formatValue(probeValue);
+  const probeY = probeValue === undefined ? 0 : yNow(probeValue);
+  const slot = probe ? probe.index - base : 0;
+
+  // A label shown by the pointer can be dismissed without moving it
+  // (WCAG 1.4.13): Escape anywhere closes it, focused or not.
+  const pointing = inspected?.via === "pointer";
+  useEffect(() => {
+    if (!pointing) return;
+    const close = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setInspected(null);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [pointing]);
+
+  function pointAt(event: PointerEvent<HTMLDivElement>) {
+    if (count === 0) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const share = (event.clientX - box.left) / Math.max(1, box.width);
+    const index = Math.max(
+      firstVisible,
+      Math.min(lastIndex, base + Math.round(share * (visible - 1))),
+    );
+    if (inspected?.index !== index || inspected.via !== "pointer") {
+      setInspected({ index, via: "pointer" });
+    }
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (count === 0) return;
+    if (event.key === "Escape") {
+      setInspected(null);
+      return;
+    }
+    const at = probe?.index ?? lastIndex;
+    let index: number;
+    if (event.key === "ArrowLeft") index = at - 1;
+    else if (event.key === "ArrowRight") index = at + 1;
+    else if (event.key === "Home") index = firstVisible;
+    else if (event.key === "End") index = lastIndex;
+    else return;
+    event.preventDefault();
+    setInspected({
+      index: Math.max(firstVisible, Math.min(lastIndex, index)),
+      via: "key",
+    });
+  }
+
   // onSettle: after the slide, or at once when nothing slides.
   const settledAt = useRef(0);
   const sliding = useRef(false);
@@ -309,58 +387,115 @@ export function LiveSpark({
           />
         </div>
       ) : null}
+      {probe && probeValue !== undefined ? (
+        // Inside the track, so it slides with the line it marks.
+        <span
+          className="k-spark__probe"
+          style={
+            {
+              left: `${probe.index * step}%`,
+              top: `${probeY * 100}%`,
+            } as CSSProperties
+          }
+        >
+          <i key={probe.index} className="k-spark__ring" />
+          <span
+            className="k-spark__tip"
+            data-side={probeY < 0.5 ? "below" : "above"}
+            // Thirds, so a long formatted value stays inside the chart.
+            data-align={
+              slot < visible / 3
+                ? "start"
+                : slot >= (visible * 2) / 3
+                  ? "end"
+                  : "center"
+            }
+          >
+            {readout}
+          </span>
+        </span>
+      ) : null}
     </>
   );
 
   return (
-    <div
-      ref={entrance}
-      className={className ? `k-spark ${className}` : "k-spark"}
-      data-motion={level}
-      data-tone={tone}
-      data-enter={phase === "static" ? undefined : phase}
-      role="img"
-      aria-label={
-        label ??
-        (latest === undefined
-          ? "No data yet"
-          : `Latest ${latest}, ${trend} over the last ${shown.length} points`)
-      }
-      style={{ height }}
-    >
-      {/* Two nested boxes for the entrance. See .k-spark__wipe in the CSS. */}
-      <div className="k-spark__wipe">
-        <div className="k-spark__wipe-inner">
-          {plain ? (
-            <div
-              className="k-spark__track"
-              style={{ transform: `translateX(${x}%)` }}
-            >
-              {drawing}
-            </div>
-          ) : (
-            <m.div
-              // A replaced dataset gets a fresh track: no slide across the gap.
-              key={seen.resets}
-              className="k-spark__track"
-              initial={false}
-              // The target moves one step per point. A spring heads for the
-              // new target from wherever it is, so points arriving mid-slide
-              // never make the line jump back.
-              animate={{ x: `${x}%` }}
-              transition={springs.slide}
-              onAnimationComplete={() => {
-                if (sliding.current) {
-                  sliding.current = false;
-                  onSettle?.();
-                }
-              }}
-            >
-              {drawing}
-            </m.div>
-          )}
+    <>
+      <div
+        ref={entrance}
+        className={className ? `k-spark ${className}` : "k-spark"}
+        data-motion={level}
+        data-tone={tone}
+        data-enter={phase === "static" ? undefined : phase}
+        role="img"
+        aria-label={
+          label ??
+          (latest === undefined
+            ? "No data yet"
+            : `Latest ${latest}, ${trend} over the last ${shown.length} points`)
+        }
+        style={{ height }}
+        tabIndex={inspect && count > 0 ? 0 : undefined}
+        onPointerMove={inspect ? pointAt : undefined}
+        onPointerDown={inspect ? pointAt : undefined}
+        onPointerLeave={
+          inspect
+            ? () => {
+                if (inspected?.via === "pointer") setInspected(null);
+              }
+            : undefined
+        }
+        onFocus={
+          inspect
+            ? () => {
+                if (!probe && count > 0)
+                  setInspected({ index: lastIndex, via: "key" });
+              }
+            : undefined
+        }
+        onBlur={inspect ? () => setInspected(null) : undefined}
+        onKeyDown={inspect ? onKeyDown : undefined}
+      >
+        {/* Two nested boxes for the entrance. See .k-spark__wipe in the CSS. */}
+        <div className="k-spark__wipe">
+          <div className="k-spark__wipe-inner">
+            {plain ? (
+              <div
+                className="k-spark__track"
+                style={{ transform: `translateX(${x}%)` }}
+              >
+                {drawing}
+              </div>
+            ) : (
+              <m.div
+                // A replaced dataset gets a fresh track: no slide across the gap.
+                key={seen.resets}
+                className="k-spark__track"
+                initial={false}
+                // The target moves one step per point. A spring heads for the
+                // new target from wherever it is, so points arriving mid-slide
+                // never make the line jump back.
+                animate={{ x: `${x}%` }}
+                transition={springs.slide}
+                onAnimationComplete={() => {
+                  if (sliding.current) {
+                    sliding.current = false;
+                    onSettle?.();
+                  }
+                }}
+              >
+                {drawing}
+              </m.div>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+      {inspect ? (
+        // A role="img" hides its children from screen readers, so the
+        // keyboard readout is announced from a sibling.
+        <span className="k-sr-only" aria-live="polite">
+          {probe?.via === "key" ? readout : ""}
+        </span>
+      ) : null}
+    </>
   );
 }

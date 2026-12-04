@@ -130,3 +130,20 @@
     opacity: 1;
   }
 }
+
+/* ---- Inspect: point at a segment or its legend row ----------------------
+ * Both halves of the pair stay at full strength and everything else fades
+ * back, so you can see which slice of the bar is "Rent, 42%". Opacity only:
+ * the spring owns every segment's transform. The legend already carries
+ * every value as text, so this is a pointer convenience. */
+.k-split__segment {
+  pointer-events: auto;
+  transition: opacity var(--k-dur-fast) linear;
+}
+.k-split__item {
+  transition: opacity var(--k-dur-fast) linear;
+}
+.k-split[data-inspecting] .k-split__segment:not([data-active]),
+.k-split[data-inspecting] .k-split__item:not([data-active], [data-leaving]) {
+  opacity: 0.35;
+}

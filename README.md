@@ -29,7 +29,7 @@ The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed a
 
 ## Five rules
 
-1. Motion has a meaning, or it is cut. Every animation encodes a change in the data.
+1. Motion has a meaning, or it is cut. Every animation encodes a change in the data, or in what the reader is looking at: pointing at a data point brings it forward. No hover effects for their own sake.
 2. Animate from the old value, never from zero.
 3. Entrances can be theatrical. Updates are quick and interruptible.
 4. One insight, one frame.
