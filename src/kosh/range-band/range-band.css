@@ -85,3 +85,9 @@
   margin-top: 0.5rem;
   color: var(--k-ink-2);
 }
+
+@media (hover: hover) {
+  .k-range__track:hover .k-range__interval {
+    opacity: 0.85;
+  }
+}

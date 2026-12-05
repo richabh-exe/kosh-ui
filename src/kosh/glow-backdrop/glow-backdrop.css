@@ -104,3 +104,10 @@
   outline: 2px solid var(--k-ink);
   outline-offset: 2px;
 }
+
+@media (hover: hover) {
+  .k-glow__control:hover {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

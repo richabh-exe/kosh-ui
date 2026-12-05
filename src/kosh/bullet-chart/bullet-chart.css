@@ -58,3 +58,43 @@
   color: var(--k-ink-2);
   font-size: 0.8rem;
 }
+
+.k-bullet__inspect {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.k-bullet__track {
+  display: block;
+}
+.k-bullet__inspect:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 2px;
+}
+.k-bullet__inspect[aria-expanded="true"] .k-bullet__target::before,
+.k-bullet__inspect:focus-visible .k-bullet__target::before {
+  background: var(--k-signal-deep);
+}
+@media (hover: hover) {
+  .k-bullet__inspect:hover .k-bullet__target::before {
+    background: var(--k-signal-deep);
+  }
+}
+.k-bullet__hint,
+.k-bullet__detail {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--k-ink-2);
+}
+.k-bullet__detail {
+  color: var(--k-ink);
+  font-weight: 600;
+}
+.k-bullet [hidden] {
+  display: none;
+}

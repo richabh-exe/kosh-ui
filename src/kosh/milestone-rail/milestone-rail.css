@@ -78,3 +78,51 @@
   font-size: 0.75rem;
   color: var(--k-ink-2);
 }
+
+.k-milestones__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--k-ink-2);
+}
+.k-milestones__progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 5px;
+  accent-color: var(--k-tone);
+}
+.k-milestones li {
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+}
+.k-milestones li:not(:last-child)::before {
+  left: calc(1.375rem - 1px);
+}
+.k-milestones__toggle {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.k-milestones__dot {
+  justify-self: center;
+}
+.k-milestones__toggle:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .k-milestones__toggle:enabled:hover .k-milestones__dot {
+    outline: 2px solid var(--k-lilac-deep);
+    outline-offset: 2px;
+  }
+}
+.k-milestones__toggle:disabled {
+  cursor: default;
+}

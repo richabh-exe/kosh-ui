@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useState } from "react";
 import { useMotionLevel } from "../motion/use-motion-level";
 import { useCssSettle } from "../motion/use-css-settle";
 import type { KoshComponentProps } from "../motion/types";
@@ -25,6 +26,8 @@ export function BulletChart({
   className,
   onSettle,
 }: BulletChartProps) {
+  const [expanded, setExpanded] = useState(false);
+  const detailId = useId();
   const level = useMotionLevel(motion);
   const { value, target } = data;
   const ceiling = max ?? Math.max(value, target, 1);
@@ -50,24 +53,41 @@ export function BulletChart({
           <div className="k-bullet__reading">
             <strong>{value}</strong> {unit}
           </div>
-          <div aria-hidden="true" className="k-bullet__track">
-            <div
-              className="k-bullet__bar"
-              style={{ transform: `scaleX(${Math.min(1, value / ceiling)})` }}
-            />
-            <div
-              className="k-bullet__target"
-              style={{
-                transform: `translateX(${Math.min(1, target / ceiling) * 100}%)`,
-              }}
-            />
-          </div>
+          <button
+            type="button"
+            className="k-bullet__inspect"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            aria-controls={detailId}
+            aria-label={`Compare ${label} with target`}
+          >
+            <span aria-hidden="true" className="k-bullet__track">
+              <span
+                className="k-bullet__bar"
+                style={{ transform: `scaleX(${Math.min(1, value / ceiling)})` }}
+              />
+              <span
+                className="k-bullet__target"
+                style={{
+                  transform: `translateX(${Math.min(1, target / ceiling) * 100}%)`,
+                }}
+              />
+            </span>
+          </button>
           <div className="k-bullet__legend">
             <span>
               Target {target} {unit}
             </span>
             <span>Scale 0–{ceiling}</span>
           </div>
+          <span className="k-bullet__hint" aria-hidden="true" hidden={expanded}>
+            Select the bar to compare
+          </span>
+          <span className="k-bullet__detail" id={detailId} hidden={!expanded}>
+            {value === target
+              ? "Target met"
+              : `${Number(Math.abs(target - value).toPrecision(12))}${unit ? " " + unit : ""} ${value < target ? "below" : "above"} target`}
+          </span>
         </>
       ) : (
         <p>Reading unavailable</p>

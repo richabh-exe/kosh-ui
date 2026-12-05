@@ -1,0 +1,16 @@
+.k-waterfall__zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--k-ink-3);
+}
+.k-waterfall__step {
+  inset-block: 15%;
+}
+.k-waterfall__step[data-loss="true"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--k-lilac-deep) 0 2px,
+    var(--k-lilac) 2px 4px
+  );
+}
