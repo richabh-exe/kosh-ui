@@ -89,6 +89,21 @@
           "path": "src/kosh/motion/index.ts",
           "type": "registry:file",
           "target": "kosh/motion/index.ts"
+        },
+        {
+          "path": "src/kosh/motion/use-css-settle.ts",
+          "type": "registry:file",
+          "target": "kosh/motion/use-css-settle.ts"
+        },
+        {
+          "path": "src/kosh/motion/chart-frame.tsx",
+          "type": "registry:file",
+          "target": "kosh/motion/chart-frame.tsx"
+        },
+        {
+          "path": "src/kosh/motion/chart-frame.css",
+          "type": "registry:file",
+          "target": "kosh/motion/chart-frame.css"
         }
       ],
       "docs": "Import tokens.css and motion.css once in your global stylesheet. Import motion-switch.css when using MotionSwitch. Render <MotionScript /> in <head> and wrap your app in <KoshProvider motion=\"auto\">."
@@ -306,6 +321,115 @@
           "path": "src/kosh/glow-backdrop/glow-shader.ts",
           "type": "registry:file",
           "target": "kosh/glow-backdrop/glow-shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "bullet-chart",
+      "type": "registry:component",
+      "title": "Bullet Chart",
+      "description": "A measured value and its target on the same scale.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/bullet-chart/bullet-chart.tsx",
+          "type": "registry:file",
+          "target": "kosh/bullet-chart/bullet-chart.tsx"
+        },
+        {
+          "path": "src/kosh/bullet-chart/bullet-chart.css",
+          "type": "registry:file",
+          "target": "kosh/bullet-chart/bullet-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "range-band",
+      "type": "registry:component",
+      "title": "Range Band",
+      "description": "See where a reading falls inside or outside a preferred range.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/range-band/range-band.tsx",
+          "type": "registry:file",
+          "target": "kosh/range-band/range-band.tsx"
+        },
+        {
+          "path": "src/kosh/range-band/range-band.css",
+          "type": "registry:file",
+          "target": "kosh/range-band/range-band.css"
+        }
+      ]
+    },
+    {
+      "name": "milestone-rail",
+      "type": "registry:component",
+      "title": "Milestone Rail",
+      "description": "Track the checkpoints a running total has reached.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/milestone-rail/milestone-rail.tsx",
+          "type": "registry:file",
+          "target": "kosh/milestone-rail/milestone-rail.tsx"
+        },
+        {
+          "path": "src/kosh/milestone-rail/milestone-rail.css",
+          "type": "registry:file",
+          "target": "kosh/milestone-rail/milestone-rail.css"
+        }
+      ]
+    },
+    {
+      "name": "histogram",
+      "type": "registry:component",
+      "title": "Histogram",
+      "description": "Group observations into equal-width buckets and inspect their counts.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/histogram/histogram.tsx",
+          "type": "registry:file",
+          "target": "kosh/histogram/histogram.tsx"
+        },
+        {
+          "path": "src/kosh/histogram/histogram.css",
+          "type": "registry:file",
+          "target": "kosh/histogram/histogram.css"
+        }
+      ]
+    },
+    {
+      "name": "dumbbell-plot",
+      "type": "registry:component",
+      "title": "Dumbbell Plot",
+      "description": "Compare two measurements for each category on one scale.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/dumbbell-plot/dumbbell-plot.tsx",
+          "type": "registry:file",
+          "target": "kosh/dumbbell-plot/dumbbell-plot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:component",
+      "title": "Waterfall Chart",
+      "description": "Follow additions and deductions from an opening balance to a closing balance.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/waterfall-chart/waterfall-chart.tsx",
+          "type": "registry:file",
+          "target": "kosh/waterfall-chart/waterfall-chart.tsx"
+        },
+        {
+          "path": "src/kosh/waterfall-chart/waterfall-chart.css",
+          "type": "registry:file",
+          "target": "kosh/waterfall-chart/waterfall-chart.css"
         }
       ]
     }

@@ -4,7 +4,7 @@
 
 Kosh UI is a library of _expressive data components_ for React: numbers, chips, rings, rankings, gauges and charts that show real data and animate every change in it. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and eleven components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and seventeen components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -22,6 +22,12 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Kinetic Headline | A headline whose words are data. Only the words that changed move | [/components/kinetic-headline](https://koshui.dev/components/kinetic-headline) |
 | Glow Backdrop | Light that follows a value and pulses on update. WebGL only at full motion, only once visible | [/components/glow-backdrop](https://koshui.dev/components/glow-backdrop) |
 | Project Marquee | A drifting strip that never jumps on update, always pauses, and is a still row at reduced motion | [/components/project-marquee](https://koshui.dev/components/project-marquee) |
+| Bullet Chart | Compare a value with its target on a shared scale | [/components/bullet-chart](https://koshui.dev/components/bullet-chart) |
+| Range Band | Locate a reading relative to a preferred interval | [/components/range-band](https://koshui.dev/components/range-band) |
+| Milestone Rail | Check individual milestones and read their completion count | [/components/milestone-rail](https://koshui.dev/components/milestone-rail) |
+| Histogram | Select an interval to inspect its frequency | [/components/histogram](https://koshui.dev/components/histogram) |
+| Dumbbell Plot | Compare paired readings on a shared scale | [/components/dumbbell-plot](https://koshui.dev/components/dumbbell-plot) |
+| Waterfall Chart | Inspect signed changes to a running balance | [/components/waterfall-chart](https://koshui.dev/components/waterfall-chart) |
 
 Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar and Unit Chart also use Flow Number. Installing a component brings what it needs.
 
@@ -142,7 +148,7 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core and the eleven components
+registry.json                  registry manifest: motion-core and the seventeen components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
 src/kosh/<name>/<name>.tsx|css one folder per component
 ```

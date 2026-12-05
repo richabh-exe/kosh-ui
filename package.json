@@ -2,7 +2,7 @@
   "name": "kosh-ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Kosh: expressive data components for React. The motion core and four free components, installed as source through a shadcn registry.",
+  "description": "Kosh: expressive data components for React. The motion core and free data components, installed as source through a shadcn registry.",
   "license": "MIT",
   "homepage": "https://koshui.dev",
   "repository": {
