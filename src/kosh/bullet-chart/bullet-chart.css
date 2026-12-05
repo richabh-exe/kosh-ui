@@ -1,0 +1,60 @@
+.k-bullet {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  color: var(--k-ink);
+  font-variant-numeric: tabular-nums;
+}
+.k-bullet figcaption {
+  font-weight: 600;
+}
+.k-bullet__reading {
+  margin-block: 0.25rem 1.3rem;
+  color: var(--k-ink-2);
+}
+.k-bullet__reading strong {
+  font-size: 2.7rem;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 520;
+  color: var(--k-ink);
+}
+.k-bullet__track {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  position: relative;
+  height: 1.3rem;
+  margin-inline: 6px;
+  background: var(--k-line);
+  isolation: isolate;
+}
+.k-bullet__bar,
+.k-bullet__target {
+  position: absolute;
+  inset: 0;
+  transition: transform calc(var(--k-dur-roll) * var(--k-move))
+    var(--k-ease-out);
+}
+.k-bullet__bar {
+  inset-block: 25%;
+  background: var(--k-tone);
+  transform-origin: left;
+}
+.k-bullet__target::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  inset-block: -0.25rem;
+  width: 3px;
+  background: var(--k-ink);
+  outline: 2px solid var(--k-surface);
+}
+.k-bullet__legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  color: var(--k-ink-2);
+  font-size: 0.8rem;
+}

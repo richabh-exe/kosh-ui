@@ -1,0 +1,87 @@
+.k-range {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  color: var(--k-ink);
+  font-variant-numeric: tabular-nums;
+}
+.k-range figcaption {
+  font-weight: 600;
+}
+.k-range__reading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.3rem 1.2rem;
+  color: var(--k-ink-2);
+}
+.k-range__reading strong {
+  font-size: 2.7rem;
+  line-height: 1;
+  font-weight: 520;
+  letter-spacing: -0.06em;
+  color: var(--k-ink);
+}
+.k-range__reading span {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--k-ink);
+}
+.k-range__track {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  position: relative;
+  height: 1rem;
+  margin-inline: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--k-line-strong) 0 1px,
+    transparent 1px 5%
+  );
+  border-bottom: 1px solid var(--k-line-strong);
+}
+.k-range__interval,
+.k-range__pointer {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transition: transform calc(var(--k-dur-roll) * var(--k-move))
+    var(--k-ease-out);
+}
+.k-range__interval {
+  background: var(--k-lilac-deep);
+  opacity: 0.6;
+}
+.k-range__pointer::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  width: 3px;
+  inset-block: -0.15rem -0.3rem;
+  background: var(--k-tone);
+  outline: 1px solid var(--k-surface);
+}
+.k-range__pointer::after {
+  content: "";
+  position: absolute;
+  top: -0.4rem;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--k-tone);
+  transform: rotate(45deg);
+}
+.k-range__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--k-ink-2);
+  margin-top: 0.4rem;
+}
+.k-range__key {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  color: var(--k-ink-2);
+}
