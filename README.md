@@ -4,7 +4,7 @@
 
 Kosh UI is a library of _expressive data components_ for React: numbers, chips, rings, rankings, gauges and charts that show real data and animate every change in it. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and seventeen components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and seventeen components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -56,7 +56,7 @@ Every component shares one API shape: `data`, `motion`, `tone`, `onSettle`, `cla
 
 ## Install into a Next.js app
 
-You need React 19.2 or newer. The core adds the npm package `motion`. The install was tested with shadcn 4.23.0 in a fresh `create-next-app` project: the files land under `src/kosh/` and the app typechecks. A production build of that app has not been verified yet. The commands below are for PowerShell.
+You need React 19.2 or newer. The core adds the npm package `motion`. With shadcn 4.24.1, `@kosh/fill-ring` installs with no registry entry and brings `motion-core` and Flow Number with it. With shadcn 4.23.0 and the registry entry shown below, the install was tested in a fresh `create-next-app` project: the files land under `src/kosh/` and the app typechecks. A production build of that app has not been verified yet. The commands below are for PowerShell.
 
 Skip this step in an existing app that already has a `components.json`:
 
@@ -72,25 +72,25 @@ Set-Location kosh-consumer
 npx shadcn@latest init -d
 ```
 
-Merge this entry into the app's `components.json`. The components name their dependencies as `@kosh/motion-core` and `@kosh/flow-number`, so the namespace is needed even when you install by URL.
+Then add the components you want. Each one brings `motion-core`, and Flow Number where it uses it:
+
+```powershell
+npx shadcn@latest add @kosh/flow-number
+```
+
+```powershell
+npx shadcn@latest add @kosh/fill-ring
+```
+
+Every other component installs the same way, by the name in its docs URL (`@kosh/delta-chip`, `@kosh/live-spark` and so on).
+
+Kosh UI is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so the CLI knows the `@kosh` namespace without a registry entry. If your CLI does not know it, or you want to install by URL, merge this entry into the app's `components.json` first:
 
 ```json
 {
   "registries": { "@kosh": "https://koshui.dev/r/{name}.json" }
 }
 ```
-
-Then add the core and the components you want:
-
-```powershell
-npx shadcn@latest add https://koshui.dev/r/motion-core.json
-```
-
-```powershell
-npx shadcn@latest add https://koshui.dev/r/flow-number.json
-```
-
-`delta-chip`, `fill-ring` and `live-spark` install the same way.
 
 Import the shared styles once, after Tailwind, in `src/app/globals.css`. Each component imports its own stylesheet. Import `motion-switch.css` only if you render `MotionSwitch`.
 
@@ -171,7 +171,7 @@ pnpm typecheck
 pnpm registry:build
 ```
 
-`pnpm registry:build` runs `shadcn build` and writes one self-contained JSON file per item to `public/r/`. Serve that folder from your own host if you would rather not install from koshui.dev, and change the `@kosh` URL to match.
+`pnpm registry:build` runs `shadcn build` and writes one self-contained JSON file per item to `public/r/`. Serve that folder from your own host if you would rather not install from koshui.dev, and point an `@kosh` entry in your `components.json` at it. Your own entry takes precedence over the directory's.
 
 ## Licence
 
