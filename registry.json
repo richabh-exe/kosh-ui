@@ -432,6 +432,54 @@
           "target": "kosh/waterfall-chart/waterfall-chart.css"
         }
       ]
+    },
+    {
+      "name": "kinetic-sculpture",
+      "type": "registry:component",
+      "title": "Kinetic Sculpture",
+      "description": "A glass sculpture you can turn and reshape.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/kinetic-sculpture/kinetic-sculpture.tsx",
+          "type": "registry:file",
+          "target": "kosh/kinetic-sculpture/kinetic-sculpture.tsx"
+        },
+        {
+          "path": "src/kosh/kinetic-sculpture/kinetic-sculpture.css",
+          "type": "registry:file",
+          "target": "kosh/kinetic-sculpture/kinetic-sculpture.css"
+        },
+        {
+          "path": "src/kosh/kinetic-sculpture/poster.tsx",
+          "type": "registry:file",
+          "target": "kosh/kinetic-sculpture/poster.tsx"
+        },
+        {
+          "path": "src/kosh/kinetic-sculpture/sculpture.ts",
+          "type": "registry:file",
+          "target": "kosh/kinetic-sculpture/sculpture.ts"
+        }
+      ]
+    },
+    {
+      "name": "holo-card",
+      "type": "registry:component",
+      "title": "Holo Card",
+      "description": "A foil pass with 3D tilt and a second side.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/holo-card/holo-card.tsx",
+          "type": "registry:file",
+          "target": "kosh/holo-card/holo-card.tsx"
+        },
+        {
+          "path": "src/kosh/holo-card/holo-card.css",
+          "type": "registry:file",
+          "target": "kosh/holo-card/holo-card.css"
+        }
+      ]
     }
   ]
 }

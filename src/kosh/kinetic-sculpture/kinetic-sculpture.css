@@ -1,0 +1,137 @@
+.k-sculpture button {
+  font: inherit;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.k-sculpture button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.k-sculpture {
+  container-type: inline-size;
+  width: 100%;
+  isolation: isolate;
+  --k-sculpture-ink: var(--k-ink, #101327);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-self: center;
+}
+.k-sculpture .k-sculpture__object {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.25;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.k-sculpture .k-sculpture__object:active {
+  cursor: grabbing;
+}
+.k-sculpture__object:before {
+  content: "";
+  position: absolute;
+  inset: 8% 0 -4%;
+  background: radial-gradient(ellipse closest-side, #c7d6ff8c, transparent);
+}
+.k-sculpture__object:after {
+  content: "";
+  position: absolute;
+  inset: auto 16% -3% 12%;
+  height: 16%;
+  background: radial-gradient(ellipse at center, #2f49ba38, transparent 65%);
+  filter: blur(10px);
+  z-index: -1;
+}
+.k-sculpture__object span,
+.k-sculpture__object canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  aspect-ratio: 1;
+  background: center/contain no-repeat;
+}
+.k-sculpture__object:has(canvas[data-painted]) span {
+  visibility: hidden;
+}
+.k-sculpture__controls,
+.k-sculpture__swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.k-sculpture__controls {
+  gap: 15px;
+  position: relative;
+  margin-top: 7px;
+}
+.k-sculpture__controls span {
+  border-left: 1px solid #c7ccdb;
+  padding-left: 16px;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--k-sculpture-ink);
+}
+.k-sculpture__swatches button {
+  width: 34px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.k-sculpture__swatches i {
+  display: block;
+  width: 21px;
+  height: 21px;
+  background: linear-gradient(135deg, #92e3ff, #1745ff 55%, #10047c);
+  border-radius: 50%;
+}
+.k-sculpture__swatches button:nth-child(2) i {
+  background: linear-gradient(135deg, #ffce73, #ff4575 55%, #ad0b0b);
+}
+.k-sculpture__swatches button:nth-child(3) i {
+  background: linear-gradient(135deg, #83fffb, #944bff 60%, #301682);
+}
+.k-sculpture__swatches button[aria-pressed="true"] i {
+  outline: 1.5px solid var(--k-sculpture-ink);
+  outline-offset: 3px;
+}
+
+.k-sculpture__object svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.k-sculpture__object:disabled {
+  cursor: default;
+}
+@container (min-width: 310px) {
+  .k-sculpture__hint::after {
+    content: " · Choose a finish";
+  }
+  .k-sculpture:has(canvas) .k-sculpture__hint::after {
+    content: " · Drag to rotate";
+  }
+}
+.k-sculpture[data-tone="signal"] {
+  --k-sculpture-ink: var(--k-signal, #2651ed);
+}
+.k-sculpture[data-tone="muted"] {
+  --k-sculpture-ink: var(--k-ink-2, #50586e);
+}
+.k-sculpture__swatches button[aria-pressed="true"] i {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-sculpture[data-motion="full"] .k-sculpture__swatches i {
+    transition: transform 0.35s ease;
+  }
+}
