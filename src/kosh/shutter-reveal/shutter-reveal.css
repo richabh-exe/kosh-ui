@@ -1,0 +1,67 @@
+.k-shutter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--k-shutter-ratio, 16/10);
+  border-radius: var(--k-shutter-radius, 18px);
+  background: var(--k-ink, #101327);
+  color: white;
+}
+.k-shutter[data-tone="signal"] {
+  background: var(--k-signal, #2651ed);
+}
+.k-shutter[data-tone="muted"] {
+  background: var(--k-ink-2, #50586e);
+}
+.k-shutter__base,
+.k-shutter__strip > span,
+.k-shutter__cover,
+.k-shutter__error {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: var(--k-shutter-position, center);
+}
+.k-shutter__error {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  padding: 16px;
+}
+.k-shutter__cover {
+  display: flex;
+  pointer-events: none;
+  --ks-shift: translateY(-101%);
+}
+.k-shutter[data-direction="down"] .k-shutter__cover {
+  --ks-shift: translateY(101%);
+}
+.k-shutter:is([data-direction="left"], [data-direction="right"])
+  .k-shutter__cover {
+  flex-direction: column;
+  --ks-shift: translateX(-101%);
+}
+.k-shutter[data-direction="right"] .k-shutter__cover {
+  --ks-shift: translateX(101%);
+}
+.k-shutter__strip {
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-shutter[data-motion="full"] .k-shutter__strip {
+    animation: k-shutter-lift 570ms cubic-bezier(0.75, 0, 0.19, 1)
+      var(--ks-delay) both;
+  }
+}
+@keyframes k-shutter-lift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: var(--ks-shift);
+  }
+}
