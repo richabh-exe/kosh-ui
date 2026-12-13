@@ -1,0 +1,133 @@
+.k-flap {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  color: var(--k-flap-ink, #fff8e7);
+  font: 600 var(--k-flap-size, clamp(24px, 7vw, 92px))/1
+    var(--k-font-mono, monospace);
+}
+.k-flap[data-tone="signal"] {
+  color: var(--k-flap-ink, #ffb348);
+}
+.k-flap[data-tone="muted"] {
+  color: var(--k-flap-ink, #bdc8dc);
+}
+.k-flap__value {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.k-flap__tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.058em;
+  padding: 0.092em;
+  border-radius: 0.14em;
+  background: var(--k-flap-frame, #0d1016);
+  box-shadow:
+    0 0.14em 0.3em -0.08em #11192a66,
+    inset 0 1px 2px #ffffff4d;
+}
+.k-flap__cell {
+  flex: 1;
+  position: relative;
+  aspect-ratio: 0.7;
+  min-width: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 0.07em;
+}
+.k-flap__face,
+.k-flap__hinge,
+.k-flap__face > span {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.k-flap__face {
+  height: 50%;
+  overflow: hidden;
+  background: var(--k-flap-tile, #292d36);
+  backface-visibility: hidden;
+}
+.k-flap__face > span {
+  display: grid;
+  place-items: center;
+  height: 200%;
+  white-space: pre;
+  line-height: 1;
+  font-size: min(112cqw, 1em);
+}
+.k-flap__top {
+  box-shadow:
+    inset 0 1px #ffffff26,
+    inset 0 -0.25em 0.4em -0.14em #0005;
+  transform-origin: center bottom;
+}
+.k-flap__bottom {
+  top: 50%;
+  transform-origin: center top;
+  box-shadow: inset 0 0.22em 0.44em -0.2em #ffffff19;
+}
+.k-flap__bottom > span {
+  top: -100%;
+}
+.k-flap__cell::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: #080b12d9;
+  box-shadow: 0 1px #ffffff20;
+  z-index: 4;
+}
+.k-flap__cell::before {
+  content: "";
+  position: absolute;
+  inset: 44% 0 auto;
+  height: 12%;
+  border-inline: 4.5cqw solid #0d1016;
+  z-index: 5;
+}
+.k-flap__hinge {
+  perspective: 5em;
+}
+.k-flap__fall {
+  z-index: 2;
+  animation: k-flap-fall 0.22s cubic-bezier(0.5, 0.01, 0.9, 0.6) var(--kf-delay)
+    both;
+}
+.k-flap__land {
+  z-index: 3;
+  animation: k-flap-land 0.33s cubic-bezier(0.14, 0.75, 0.28, 1)
+    calc(var(--kf-delay) + 0.22s) both;
+}
+@keyframes k-flap-fall {
+  from {
+    transform: rotateX(0);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes k-flap-land {
+  from {
+    transform: rotateX(90deg);
+  }
+  70% {
+    transform: rotateX(-7deg);
+  }
+  to {
+    transform: rotateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-flap__hinge {
+    display: none;
+  }
+}
