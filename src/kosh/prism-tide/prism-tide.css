@@ -1,0 +1,80 @@
+.k-tide {
+  --kt-dark: #040d2d;
+  --kt-mid: #135dff;
+  --kt-light: #50ffe1;
+  display: grid;
+  isolation: isolate;
+  position: relative;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  min-height: var(--k-tide-height, 18rem);
+  color: white;
+  background: var(--kt-dark);
+}
+.k-tide[data-palette="ember"] {
+  --kt-dark: #1e041b;
+  --kt-mid: #ed2246;
+  --kt-light: #ffc279;
+}
+.k-tide[data-palette="iris"] {
+  --kt-dark: #11052b;
+  --kt-mid: #7627ff;
+  --kt-light: #ff99e9;
+}
+.k-tide__print,
+.k-tide > canvas,
+.k-tide__shade {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+}
+.k-tide__print {
+  inset: -20%;
+  background:
+    radial-gradient(
+      ellipse 56% 82% at 78% -8%,
+      var(--kt-dark) 52%,
+      var(--kt-mid) 67%,
+      var(--kt-light) 69%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 83% 73% at 8% 106%,
+      var(--kt-dark) 39%,
+      var(--kt-mid) 63%,
+      var(--kt-light) 68%,
+      var(--kt-mid) 69%,
+      transparent 89%
+    ),
+    linear-gradient(148deg, var(--kt-mid), var(--kt-dark) 50%);
+}
+.k-tide > canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.k-tide > canvas[data-ready] {
+  opacity: 1;
+}
+.k-tide__shade {
+  background: radial-gradient(ellipse, black, transparent 92%);
+}
+.k-tide[data-tone="muted"] > canvas,
+.k-tide[data-tone="muted"] .k-tide__print {
+  filter: saturate(0.45);
+}
+.k-tide[data-tone="signal"] > canvas,
+.k-tide[data-tone="signal"] .k-tide__print {
+  filter: saturate(1.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-tide[data-motion="full"] .k-tide__print {
+    transition: transform 0.48s ease-out;
+  }
+  .k-tide[data-motion="full"] .k-tide__shade,
+  .k-tide[data-motion="full"] > canvas {
+    transition: opacity 0.4s ease;
+  }
+}
