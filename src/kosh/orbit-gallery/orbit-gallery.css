@@ -1,0 +1,110 @@
+.k-orbit {
+  width: 100%;
+  max-width: 46rem;
+  container-type: inline-size;
+  --k-orbit-accent: var(--k-ink, #101327);
+  color: var(--k-orbit-accent);
+  font-family: var(--k-font-ui, system-ui);
+}
+.k-orbit[data-tone="signal"] {
+  --k-orbit-accent: var(--k-signal, #2651ed);
+}
+.k-orbit[data-tone="muted"] {
+  --k-orbit-accent: var(--k-ink-2, #50586e);
+}
+.k-orbit__stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  perspective: 120cqw;
+  aspect-ratio: 1.85;
+  overflow: clip;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.k-orbit__stage:active {
+  cursor: grabbing;
+}
+.k-orbit__slide {
+  position: absolute;
+  width: 36%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 3cqw;
+  box-shadow: 0 1.8cqw 3cqw -1.4cqw #1212354a;
+  pointer-events: none;
+  background: var(--k-orbit-paper, #fff);
+  z-index: 3;
+  transform: translateZ(0);
+}
+.k-orbit__slide > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.k-orbit__slide[data-slot="1"] {
+  transform: translate3d(80%, 0, -19cqw) rotateY(-36deg);
+}
+.k-orbit__slide[data-slot="-1"] {
+  transform: translate3d(-80%, 0, -19cqw) rotateY(36deg);
+}
+.k-orbit__slide[data-slot="2"] {
+  transform: translate3d(152%, 0, -43cqw) rotateY(-54deg);
+}
+.k-orbit__slide[data-slot="-2"] {
+  transform: translate3d(-152%, 0, -43cqw) rotateY(54deg);
+}
+.k-orbit__slide:not([data-slot="0"]) {
+  z-index: 2;
+}
+.k-orbit__slide:is([data-slot="2"], [data-slot="-2"]) {
+  z-index: 1;
+}
+.k-orbit__rail {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  margin-top: 8px;
+}
+.k-orbit__rail button {
+  width: 44px;
+  height: 44px;
+  background: var(--k-orbit-paper, #fff);
+  color: inherit;
+  font: 22px/1 system-ui;
+  border: 1px solid var(--k-line-strong, #bfc7e0);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.k-orbit__rail button:disabled {
+  visibility: hidden;
+}
+.k-orbit__rail button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.k-orbit__rail strong,
+.k-orbit__rail span {
+  display: block;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.k-orbit__rail strong {
+  font-size: clamp(15px, 3.6cqw, 22px);
+  letter-spacing: -0.04em;
+}
+.k-orbit__rail span {
+  font-size: 12px;
+  min-height: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-orbit[data-motion="full"] .k-orbit__slide {
+    transition: transform 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
