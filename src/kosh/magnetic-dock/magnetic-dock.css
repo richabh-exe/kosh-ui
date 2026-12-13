@@ -1,0 +1,138 @@
+.k-dock {
+  --kd-accent: var(--k-ink, #101327);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  background: var(--k-dock-surface, #ffffffbe);
+  border: 1px solid #ffffffde;
+  border-radius: 24px;
+  padding: 9px;
+  box-shadow:
+    0 14px 40px -15px #18235050,
+    0 1px 4px #07133c14;
+  font-family: var(--k-font-ui, system-ui, sans-serif);
+}
+.k-dock[data-tone="signal"] {
+  --kd-accent: var(--k-signal, #2651ed);
+}
+.k-dock[data-tone="muted"] {
+  --kd-accent: var(--k-ink-2, #50586e);
+}
+.k-dock button {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  flex: 1 1 0;
+  min-width: 40px;
+  max-width: 72px;
+  aspect-ratio: 1;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.k-dock button:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+.k-dock button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.k-dock button:focus-visible {
+  outline: 2px solid var(--kd-accent);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+.k-dock__lift {
+  width: 83%;
+  aspect-ratio: 1;
+  display: block;
+  pointer-events: none;
+}
+.k-dock__icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--k-dock-icon, #25315d);
+  border-radius: 26%;
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    inset 0 -2px 4px #0002,
+    0 3px 6px #21345e22;
+  overflow: hidden;
+}
+.k-dock__icon > svg {
+  width: 57%;
+  height: 57%;
+}
+.k-dock__dot {
+  position: absolute;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--kd-accent);
+  opacity: 0;
+  transform: scale(0.3);
+}
+.k-dock button[aria-pressed="true"] .k-dock__dot {
+  opacity: 1;
+  transform: scale(1);
+}
+.k-dock__tip {
+  pointer-events: none;
+  position: absolute;
+  bottom: 110%;
+  white-space: nowrap;
+  padding: 6px 10px;
+  background: #101327;
+  color: white;
+  font: 600 12px/1.25 var(--k-font-ui, system-ui);
+  border-radius: 8px;
+  opacity: 0;
+}
+.k-dock button:is(:focus-visible, :hover) .k-dock__tip {
+  opacity: 1;
+}
+.k-dock button:first-child .k-dock__tip {
+  left: 0;
+}
+.k-dock button:last-child .k-dock__tip {
+  right: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-dock[data-motion="full"] .k-dock__lift {
+    transition: transform 230ms cubic-bezier(0.2, 0.75, 0.22, 1.14);
+  }
+  .k-dock[data-motion="full"] .k-dock__icon {
+    transition: transform 160ms ease-out;
+  }
+  .k-dock[data-motion="full"] button:active .k-dock__icon {
+    transform: scale(0.86);
+  }
+  .k-dock[data-motion="full"] .k-dock__dot {
+    transition:
+      opacity 0.18s ease,
+      transform 0.32s cubic-bezier(0.25, 1.7, 0.36, 1);
+  }
+  .k-dock[data-motion="full"] .k-dock__tip {
+    bottom: 202%;
+    transition: opacity 0.16s ease;
+  }
+}
+@media (pointer: coarse) {
+  .k-dock button:hover:not(:focus-visible) .k-dock__tip {
+    opacity: 0;
+  }
+}
