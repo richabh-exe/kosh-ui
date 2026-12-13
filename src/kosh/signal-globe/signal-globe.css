@@ -1,0 +1,109 @@
+.k-globe {
+  --k-globe-light: #ffa657;
+  --k-globe-night: #060b1c;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30rem;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  color: white;
+  font-family: var(--k-font-ui, system-ui);
+  background:
+    radial-gradient(ellipse closest-side at 50% 40%, #1a2852, transparent),
+    var(--k-globe-night);
+}
+.k-globe[data-tone="signal"] {
+  --k-globe-light: #47edfc;
+}
+.k-globe[data-tone="muted"] {
+  --k-globe-light: #c1b5ff;
+}
+.k-globe > svg {
+  color: var(--k-globe-light);
+  width: 84%;
+  max-width: 340px;
+  display: block;
+  margin: auto;
+  overflow: visible;
+}
+.k-globe__rail {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 0 5% 5%;
+}
+.k-globe__rail button {
+  background: #ffffff0b;
+  border: 1px solid #ffffff57;
+  border-radius: 50%;
+  color: white;
+  font: 20px/1 system-ui;
+  height: 42px;
+  width: 42px;
+  cursor: pointer;
+  padding: 0;
+}
+.k-globe__rail button:hover,
+.k-globe__rail button:focus-visible {
+  outline: 2px solid var(--k-globe-light);
+  outline-offset: 2px;
+}
+.k-globe__rail button:disabled {
+  visibility: hidden;
+}
+.k-globe__rail span,
+.k-globe__rail strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.45;
+}
+.k-globe__rail strong {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.k-globe__rail span {
+  font: 11px/1.65 var(--k-font-mono, monospace);
+  color: #d9e2ff;
+}
+.k-globe__progress {
+  margin: 0 9% 6%;
+  height: 2px;
+  background: #ffffff2b;
+}
+.k-globe__progress i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--k-globe-light);
+}
+.k-globe__text {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k-globe[data-motion="full"] .k-globe__progress i {
+    transition: transform 0.62s ease;
+  }
+  .k-globe[data-motion="full"] .k-globe__map {
+    animation: k-globe-turn 0.62s cubic-bezier(0.2, 0.8, 0.22, 1);
+  }
+}
+@keyframes k-globe-turn {
+  from {
+    transform: rotate(-24deg) scale(0.89);
+    opacity: 0.15;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
