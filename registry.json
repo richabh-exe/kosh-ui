@@ -547,6 +547,63 @@
           "target": "kosh/signal-globe/projection.ts"
         }
       ]
+    },
+    {
+      "name": "shutter-reveal",
+      "type": "registry:component",
+      "title": "Shutter Reveal",
+      "description": "Reveal the next image through a wave of sliding strips.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/shutter-reveal/shutter-reveal.tsx",
+          "type": "registry:file",
+          "target": "kosh/shutter-reveal/shutter-reveal.tsx"
+        },
+        {
+          "path": "src/kosh/shutter-reveal/shutter-reveal.css",
+          "type": "registry:file",
+          "target": "kosh/shutter-reveal/shutter-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-dock",
+      "type": "registry:component",
+      "title": "Magnetic Dock",
+      "description": "A launcher that lifts nearby icons as you move across it.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/magnetic-dock/magnetic-dock.tsx",
+          "type": "registry:file",
+          "target": "kosh/magnetic-dock/magnetic-dock.tsx"
+        },
+        {
+          "path": "src/kosh/magnetic-dock/magnetic-dock.css",
+          "type": "registry:file",
+          "target": "kosh/magnetic-dock/magnetic-dock.css"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split Flap",
+      "description": "Flip only the letters that change on a mechanical departure board.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/split-flap/split-flap.tsx",
+          "type": "registry:file",
+          "target": "kosh/split-flap/split-flap.tsx"
+        },
+        {
+          "path": "src/kosh/split-flap/split-flap.css",
+          "type": "registry:file",
+          "target": "kosh/split-flap/split-flap.css"
+        }
+      ]
     }
   ]
 }

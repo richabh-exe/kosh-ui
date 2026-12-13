@@ -4,7 +4,7 @@
 
 Kosh UI brings data visualizations, motion and interactive 3D components to React through one shadcn registry. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and twenty-two components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and twenty-five components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -21,6 +21,9 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Unit Chart | A count drawn one dot per unit. New units pop in, removed ones fade | [/components/unit-chart](https://koshui.dev/components/unit-chart) |
 | Kinetic Headline | A headline whose words are data. Only the words that changed move | [/components/kinetic-headline](https://koshui.dev/components/kinetic-headline) |
 | Glow Backdrop | Light that follows a value and pulses on update. WebGL only at full motion, only once visible | [/components/glow-backdrop](https://koshui.dev/components/glow-backdrop) |
+| Shutter Reveal | Reveal the next image through a wave of sliding strips. | [Demo](https://koshui.dev/components/shutter-reveal) |
+| Magnetic Dock | A launcher that lifts nearby icons as you move across it. | [Demo](https://koshui.dev/components/magnetic-dock) |
+| Split Flap | Flip only the letters that change on a mechanical departure board. | [Demo](https://koshui.dev/components/split-flap) |
 | Orbit Gallery | A perspective carousel with keyboard and swipe navigation | [Demo](https://koshui.dev/components/orbit-gallery) |
 | Prism Tide | An interactive WebGL background with a CSS fallback | [Demo](https://koshui.dev/components/prism-tide) |
 | Signal Globe | A 3D sphere connecting locations by latitude and longitude | [Demo](https://koshui.dev/components/signal-globe) |
@@ -48,6 +51,9 @@ Install one component by name or add all three together in a shadcn project.
 npx shadcn@latest add @kosh/orbit-gallery @kosh/prism-tide @kosh/signal-globe
 ```
 
+- Use **Shutter Reveal** to swap two landscape images by changing the source URL.
+- Use **Magnetic Dock** for a small group of icon buttons. Supply a label, stable ID and an icon for each.
+- Use **Split Flap** with fixed cells and end alignment to keep a counter steady as digits change.
 - Use **Orbit Gallery** for a collection of prints or covers. Provide a stable ID, a title and a noninteractive React node for each slide.
 - Use **Prism Tide** behind foreground content. The shader is optional and rests between pointer or palette changes.
 - Use **Signal Globe** for offices or service regions. Supply decimal coordinates and a display name for each location. The globe requires no external map tiles.
@@ -199,7 +205,7 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core and the twenty-two components
+registry.json                  registry manifest: motion-core and the twenty-five components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
 src/kosh/<name>/<name>.tsx|css one folder per component
 ```
