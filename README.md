@@ -4,7 +4,7 @@
 
 Kosh UI brings data visualizations, motion and interactive 3D components to React through one shadcn registry. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and nineteen components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core and twenty-two components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -21,6 +21,9 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Unit Chart | A count drawn one dot per unit. New units pop in, removed ones fade | [/components/unit-chart](https://koshui.dev/components/unit-chart) |
 | Kinetic Headline | A headline whose words are data. Only the words that changed move | [/components/kinetic-headline](https://koshui.dev/components/kinetic-headline) |
 | Glow Backdrop | Light that follows a value and pulses on update. WebGL only at full motion, only once visible | [/components/glow-backdrop](https://koshui.dev/components/glow-backdrop) |
+| Orbit Gallery | A perspective carousel with keyboard and swipe navigation | [Demo](https://koshui.dev/components/orbit-gallery) |
+| Prism Tide | An interactive WebGL background with a CSS fallback | [Demo](https://koshui.dev/components/prism-tide) |
+| Signal Globe | A 3D sphere connecting locations by latitude and longitude | [Demo](https://koshui.dev/components/signal-globe) |
 | Kinetic Sculpture | A draggable WebGL sculpture with three finishes and a static fallback | [Demo](https://koshui.dev/components/kinetic-sculpture) |
 | Holo Card | A foil pass with 3D tilt and a keyboard-accessible flip | [Demo](https://koshui.dev/components/holo-card) |
 | Project Marquee | A drifting strip that never jumps on update, always pauses, and is a still row at reduced motion | [/components/project-marquee](https://koshui.dev/components/project-marquee) |
@@ -37,7 +40,21 @@ The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed a
 
 ## Creative components
 
-Install either component individually, or add both with one command in a shadcn project.
+### Galleries, backgrounds and locations
+
+Install one component by name or add all three together in a shadcn project.
+
+```sh
+npx shadcn@latest add @kosh/orbit-gallery @kosh/prism-tide @kosh/signal-globe
+```
+
+- Use **Orbit Gallery** for a collection of prints or covers. Provide a stable ID, a title and a noninteractive React node for each slide.
+- Use **Prism Tide** behind foreground content. The shader is optional and rests between pointer or palette changes.
+- Use **Signal Globe** for offices or service regions. Supply decimal coordinates and a display name for each location. The globe requires no external map tiles.
+
+### Hero sculpture and interactive pass
+
+Install either component individually or add both together.
 
 ```sh
 npx shadcn@latest add @kosh/kinetic-sculpture @kosh/holo-card
@@ -182,7 +199,7 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core and the nineteen components
+registry.json                  registry manifest: motion-core and the twenty-two components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
 src/kosh/<name>/<name>.tsx|css one folder per component
 ```

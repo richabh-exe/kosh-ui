@@ -480,6 +480,73 @@
           "target": "kosh/holo-card/holo-card.css"
         }
       ]
+    },
+    {
+      "name": "orbit-gallery",
+      "type": "registry:component",
+      "title": "Orbit Gallery",
+      "description": "A 3D carousel for prints, covers and project artwork.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/orbit-gallery/orbit-gallery.tsx",
+          "type": "registry:file",
+          "target": "kosh/orbit-gallery/orbit-gallery.tsx"
+        },
+        {
+          "path": "src/kosh/orbit-gallery/orbit-gallery.css",
+          "type": "registry:file",
+          "target": "kosh/orbit-gallery/orbit-gallery.css"
+        }
+      ]
+    },
+    {
+      "name": "prism-tide",
+      "type": "registry:component",
+      "title": "Prism Tide",
+      "description": "Refracted waves of light behind your content.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/prism-tide/prism-tide.tsx",
+          "type": "registry:file",
+          "target": "kosh/prism-tide/prism-tide.tsx"
+        },
+        {
+          "path": "src/kosh/prism-tide/prism-tide.css",
+          "type": "registry:file",
+          "target": "kosh/prism-tide/prism-tide.css"
+        },
+        {
+          "path": "src/kosh/prism-tide/shader.ts",
+          "type": "registry:file",
+          "target": "kosh/prism-tide/shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "signal-globe",
+      "type": "registry:component",
+      "title": "Signal Globe",
+      "description": "Explore locations on a projected 3D sphere.",
+      "registryDependencies": ["@kosh/motion-core"],
+      "files": [
+        {
+          "path": "src/kosh/signal-globe/signal-globe.tsx",
+          "type": "registry:file",
+          "target": "kosh/signal-globe/signal-globe.tsx"
+        },
+        {
+          "path": "src/kosh/signal-globe/signal-globe.css",
+          "type": "registry:file",
+          "target": "kosh/signal-globe/signal-globe.css"
+        },
+        {
+          "path": "src/kosh/signal-globe/projection.ts",
+          "type": "registry:file",
+          "target": "kosh/signal-globe/projection.ts"
+        }
+      ]
     }
   ]
 }
