@@ -1,0 +1,77 @@
+/*
+ * Activity Feed. Motion layer: rows are placed and moved by springs in
+ * activity-feed.tsx. This file is the layout and the fading marker.
+ */
+
+.k-feed {
+  position: relative;
+  width: 100%;
+  /* The height is max × rowHeight, set inline: reserved from first paint. */
+  overflow: clip;
+  color: var(--k-tone, var(--k-ink));
+}
+.k-feed__list {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every row starts at the top. Its place is a transform: y = index × height.
+ * That is FLIP done by hand, so no layout animation is needed. */
+.k-feed__row {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: 14px;
+  border-bottom: 1px solid var(--k-line);
+}
+
+.k-feed__marker {
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--k-signal);
+  opacity: 0;
+  animation: k-feed-cool var(--k-dur-cool) linear;
+}
+@keyframes k-feed-cool {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Shown while the list is held and items are waiting. */
+.k-feed__waiting {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--k-radius-pill);
+  background: var(--k-ink);
+  color: var(--k-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.k-feed__waiting:focus-visible {
+  outline: 2px solid var(--k-ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .k-feed__waiting:hover {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}

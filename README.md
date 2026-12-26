@@ -4,7 +4,7 @@
 
 Kosh UI brings data visualizations, motion and interactive 3D components to React through one shadcn registry. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core, the stage core and twenty-nine components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds all of Kosh UI under the MIT licence: the motion core, the stage core and thirty-three components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
@@ -41,10 +41,14 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Liquid Orb | A glass orb that fills to your value. Small steps ripple and big ones slosh | [/components/liquid-orb](https://koshui.dev/components/liquid-orb) |
 | Award Medal | An achievement struck in metal and enamel, with an engraved back you can turn to | [/components/award-medal](https://koshui.dev/components/award-medal) |
 | Foil Balloons | A number or short word in foil balloons. The characters that changed float away and new ones inflate | [/components/foil-balloons](https://koshui.dev/components/foil-balloons) |
+| Streak Heatmap | A calendar of days. The newest logged day pops into place and the running count rolls up | [/components/streak-heatmap](https://koshui.dev/components/streak-heatmap) |
+| Morph Bars | A bar chart that grows each bar from its old height to the new one, and re-sorts with a spring | [/components/morph-bars](https://koshui.dev/components/morph-bars) |
+| Activity Feed | A list of events. New items slide in at the top, the rest make room, and old items leave quietly | [/components/activity-feed](https://koshui.dev/components/activity-feed) |
+| Story Card | A sequence of cards, one insight per frame, with a pause control and keyboard paging | [/components/story-card](https://koshui.dev/components/story-card) |
 
-Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar, Unit Chart and Liquid Orb also use Flow Number. Data Terrain, Liquid Orb, Award Medal and Foil Balloons also use `stage-core`. Installing a component brings what it needs.
+Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar, Unit Chart, Liquid Orb, Streak Heatmap and Story Card also use Flow Number. Data Terrain, Liquid Orb, Award Medal and Foil Balloons also use `stage-core`. Installing a component brings what it needs.
 
-The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed and Story Card), sold as Kosh UI Pro. They are not in this repository, and this licence does not cover them.
+Streak Heatmap, Morph Bars, Activity Feed and Story Card were sold as Kosh UI Pro until 26 December 2026. They are part of this repository now, under the same licence.
 
 ## Creative components
 
@@ -244,7 +248,7 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core, stage-core and the twenty-nine components
+registry.json                  registry manifest: motion-core, stage-core and the thirty-three components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
 src/kosh/stage/                stage core: the WebGL 2 stage and hook the four 3D scenes share
 src/kosh/<name>/<name>.tsx|css one folder per component

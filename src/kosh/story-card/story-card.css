@@ -1,0 +1,167 @@
+/*
+ * Story Card. Motion layer: frame entrances and exits are in story-card.tsx.
+ * This file is the layout and the progress segments.
+ * Theme hooks: --k-story-bg, --k-story-ink, --k-story-muted.
+ */
+
+.k-story {
+  --k-story-bg: var(--k-night);
+  --k-story-ink: var(--k-night-ink);
+  --k-story-muted: var(--k-night-ink-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* aspect-ratio is set inline from the `aspect` prop: space is reserved. */
+  padding: clamp(16px, 5cqi, 28px);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-story-bg);
+  color: var(--k-story-ink);
+  container-type: inline-size;
+  overflow: clip;
+  box-sizing: border-box;
+}
+
+/* ---- Progress: one segment per frame -------------------------------------- */
+
+.k-story__progress {
+  display: flex;
+  gap: 4px;
+}
+.k-story__progress i {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--k-story-ink) 26%, transparent);
+  overflow: hidden;
+}
+.k-story__progress b {
+  position: absolute;
+  inset: 0;
+  background: var(--k-story-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.k-story__progress i[data-state="done"] b,
+.k-story__progress i[data-state="now"] b {
+  transform: scaleX(1);
+}
+/* Auto-advance: the current segment fills over the frame's duration. When
+ * this animation ends, the component moves on. A linear fill is honest
+ * here: it is a clock, not a spring. */
+.k-story__progress b[data-auto] {
+  animation: k-story-fill linear;
+}
+@keyframes k-story-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Paused by the button, by the pointer resting on the card, or by keyboard
+ * focus inside it. :focus-visible, not :focus: a mouse click on Next must
+ * not leave the story stuck. */
+.k-story[data-paused] .k-story__progress b,
+.k-story:hover .k-story__progress b,
+.k-story:has(:focus-visible) .k-story__progress b {
+  animation-play-state: paused;
+}
+
+/* ---- The frame: one insight ----------------------------------------------- */
+
+.k-story__frame {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-items: end;
+  min-height: 0;
+}
+.k-story__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Taps fall through the text to the zones behind it. */
+  pointer-events: none;
+}
+.k-story__value {
+  transform-origin: 0 100%;
+}
+/* A frame's own visual may be interactive, so it takes taps itself. */
+.k-story__visual {
+  pointer-events: auto;
+}
+
+/* Two invisible areas over the frame: left third back, the rest forward. */
+.k-story__tap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+.k-story__tap span {
+  cursor: pointer;
+}
+.k-story__kicker {
+  margin-bottom: 0.6em;
+  font-size: clamp(12px, 4.2cqi, 16px);
+  color: var(--k-story-muted);
+}
+.k-story__value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.18em;
+  font-size: clamp(44px, 27cqi, 132px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: var(--k-signal);
+}
+.k-story__unit {
+  font-size: 0.32em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--k-story-ink);
+}
+.k-story__caption {
+  max-width: 22em;
+  margin-top: 0.7em;
+  font-size: clamp(14px, 5.2cqi, 20px);
+  line-height: 1.35;
+  color: var(--k-story-muted);
+}
+.k-story__visual {
+  margin-top: 1.2em;
+}
+
+/* ---- Controls ---------------------------------------------------------------- */
+
+.k-story__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: clamp(14px, 5cqi, 24px);
+}
+.k-story__controls button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--k-story-ink) 34%, transparent);
+  border-radius: var(--k-radius-pill);
+  background: transparent;
+  color: var(--k-story-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.k-story__controls button:hover {
+  border-color: var(--k-story-ink);
+}
+.k-story__controls button:focus-visible {
+  outline: 2px solid var(--k-story-ink);
+  outline-offset: 3px;
+}
+.k-story__controls .k-story__next {
+  margin-left: auto;
+  border-color: var(--k-story-ink);
+  background: var(--k-story-ink);
+  color: var(--k-story-bg);
+}
