@@ -4,13 +4,14 @@
 
 Kosh UI brings data visualizations, motion and interactive 3D components to React through one shadcn registry. The name is कोश (kosh), Hindi for "treasury" or "lexicon".
 
-This repository holds the free part of Kosh UI under the MIT licence: the motion core and twenty-five components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
+This repository holds the free part of Kosh UI under the MIT licence: the motion core, the stage core and twenty-nine components. They install into your project as source files you own, through a [shadcn-compatible registry](https://ui.shadcn.com/docs/registry). It is listed in the [shadcn registry directory](https://ui.shadcn.com/docs/directory?q=kosh), so `npx shadcn@latest add @kosh/<name>` works with no registry setup. Live demos and docs for every component are at **https://koshui.dev**.
 
 ## What is here
 
 | Item          | What it does                                                                                                      | Docs                                                                 |
 | ------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `motion-core` | Tokens, `KoshProvider`, `useMotionLevel`, `useSpringValue`, `useEntrance`, `MotionSwitch` and the CSS motion rules | [/docs/motion](https://koshui.dev/docs/motion)            |
+| `stage-core` | The WebGL 2 stage the four 3D scenes share. It loads a scene once it is visible and stops drawing when it is still | |
 | Flow Number   | Only the digits that changed roll. They flash the signal colour when the number rose, a muted colour when it fell | [/components/flow-number](https://koshui.dev/components/flow-number) |
 | Delta Chip    | A chip for a signed change. When the direction reverses, the arrow turns over and the background cross-fades      | [/components/delta-chip](https://koshui.dev/components/delta-chip)   |
 | Fill Ring     | Progress toward a goal. The arc fills with an overshoot and bursts once at the goal                                | [/components/fill-ring](https://koshui.dev/components/fill-ring)     |
@@ -36,8 +37,12 @@ This repository holds the free part of Kosh UI under the MIT licence: the motion
 | Histogram | Select an interval to inspect its frequency | [/components/histogram](https://koshui.dev/components/histogram) |
 | Dumbbell Plot | Compare paired readings on a shared scale | [/components/dumbbell-plot](https://koshui.dev/components/dumbbell-plot) |
 | Waterfall Chart | Inspect signed changes to a running balance | [/components/waterfall-chart](https://koshui.dev/components/waterfall-chart) |
+| Data Terrain | A table of numbers as a landscape. New data reshapes the ground from where it stands | [/components/data-terrain](https://koshui.dev/components/data-terrain) |
+| Liquid Orb | A glass orb that fills to your value. Small steps ripple and big ones slosh | [/components/liquid-orb](https://koshui.dev/components/liquid-orb) |
+| Award Medal | An achievement struck in metal and enamel, with an engraved back you can turn to | [/components/award-medal](https://koshui.dev/components/award-medal) |
+| Foil Balloons | A number or short word in foil balloons. The characters that changed float away and new ones inflate | [/components/foil-balloons](https://koshui.dev/components/foil-balloons) |
 
-Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar and Unit Chart also use Flow Number. Installing a component brings what it needs.
+Every component needs `motion-core`. Delta Chip, Fill Ring, Rank List, Gauge, Split Bar, Unit Chart and Liquid Orb also use Flow Number. Data Terrain, Liquid Orb, Award Medal and Foil Balloons also use `stage-core`. Installing a component brings what it needs.
 
 The site shows four more components (Streak Heatmap, Morph Bars, Activity Feed and Story Card), sold as Kosh UI Pro. They are not in this repository, and this licence does not cover them.
 
@@ -90,6 +95,40 @@ export function Studio() {
 
 Both work without external models, fonts or image hosting. Kinetic Sculpture draws on demand using WebGL 2 and includes a static SVG for reduced motion and devices without WebGL. Holo Card uses CSS perspective and flips with a click, tap, Enter or Space. Set `motion="none"` for instant changes.
 
+## 3D scenes that draw your data
+
+Install one by name or add all four together.
+
+```sh
+npx shadcn@latest add @kosh/data-terrain @kosh/liquid-orb @kosh/award-medal @kosh/foil-balloons
+```
+
+```tsx
+import { LiquidOrb } from "@/kosh/liquid-orb/liquid-orb";
+import { FoilBalloons } from "@/kosh/foil-balloons/foil-balloons";
+
+export function Today({ ml, followers }: { ml: number; followers: number }) {
+  return (
+    <>
+      <LiquidOrb
+        data={{ value: ml, max: 2000 }}
+        label="Water today"
+        suffix=" ml"
+        liquid="cobalt"
+      />
+      <FoilBalloons data={followers} foil="gold" />
+    </>
+  );
+}
+```
+
+- Use **Data Terrain** for the shape of a table, such as visits by day and hour. Turn on `showTable` to print every value too.
+- Use **Liquid Orb** for one value against a maximum. Keep to one or two on a page, because each is its own WebGL context.
+- Use **Award Medal** for an achievement. Set `earned` to true and the blank is struck in front of the person who earned it.
+- Use **Foil Balloons** for a milestone. Seven characters or fewer look best.
+
+They are plain WebGL 2 with no 3D library, and they stop drawing once they come to rest. Reduced motion, `none` and devices without WebGL 2 get a drawn version that follows the same data.
+
 ## Five rules
 
 1. Motion has a meaning, or it is cut. Every animation encodes a change in the data, or in what the reader is looking at: pointing at a data point brings it forward. No hover effects for their own sake.
@@ -109,11 +148,11 @@ Every component takes `motion="auto | full | reduced | none"`. It can be set in 
 | `none`    | The final state at once. The animation engine is never downloaded |
 | `auto`    | Follows the operating system                                      |
 
-Every component shares one API shape: `data`, `motion`, `tone`, `onSettle`, `className`.
+Every component shares one API shape: `data`, `motion`, `tone`, `onSettle`, `className`. The exceptions are Data Terrain, Liquid Orb, Award Medal and Foil Balloons, which take no `tone`.
 
 ## Install into a Next.js app
 
-You need React 19.2 or newer. The core adds the npm package `motion`. With shadcn 4.24.1, `@kosh/fill-ring` installs with no registry entry and brings `motion-core` and Flow Number with it. With shadcn 4.23.0 and the registry entry shown below, the install was tested in a fresh `create-next-app` project: the files land under `src/kosh/` and the app typechecks. A production build of that app has not been verified yet. The commands below are for PowerShell.
+You need React 19.2 or newer. The core adds the npm package `motion`. With shadcn 4.24.1, `@kosh/fill-ring` installs with no registry entry and brings `motion-core` and Flow Number with it. With shadcn 4.23.0 and the registry entry shown below, the install was tested in a fresh `create-next-app` project: the files land under `src/kosh/` and the app typechecks. A production build of a fresh app was verified on 2026-12-26 with Next.js 16.5.3, React 19.3.1 and shadcn 4.24.1, with Flow Number, Holo Card, Kinetic Sculpture and the four 3D scenes on one page. The commands below are for PowerShell.
 
 Skip this step in an existing app that already has a `components.json`:
 
@@ -129,7 +168,7 @@ Set-Location kosh-consumer
 npx shadcn@latest init -d
 ```
 
-Then add the components you want. Each one brings `motion-core`, and Flow Number where it uses it:
+Then add the components you want. Each one brings `motion-core`, and Flow Number and `stage-core` where it uses them:
 
 ```powershell
 npx shadcn@latest add @kosh/flow-number
@@ -205,8 +244,9 @@ export default function SessionCount() {
 ## Layout
 
 ```
-registry.json                  registry manifest: motion-core and the twenty-five components
+registry.json                  registry manifest: motion-core, stage-core and the twenty-nine components
 src/kosh/motion/               motion core: tokens, provider, hooks, switch, CSS rules
+src/kosh/stage/                stage core: the WebGL 2 stage and hook the four 3D scenes share
 src/kosh/<name>/<name>.tsx|css one folder per component
 ```
 
