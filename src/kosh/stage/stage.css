@@ -1,0 +1,74 @@
+/* A still from the server with a canvas laid over it. The box is sized by the
+   component, so neither layer can move the page. */
+.k-stage {
+  position: relative;
+  display: block;
+}
+
+.k-stage__still,
+.k-stage__drawing,
+.k-stage__drawing > svg,
+.k-stage__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.k-stage__canvas {
+  opacity: 0;
+  transition: opacity var(--k-dur-fade, 240ms) linear;
+}
+
+.k-stage[data-ready] .k-stage__canvas {
+  opacity: 1;
+}
+
+/* Hidden only once the canvas covers it, so there is never a gap. */
+.k-stage__still {
+  transition: opacity 1ms linear;
+}
+
+.k-stage[data-ready] .k-stage__still {
+  opacity: 0;
+  transition-delay: var(--k-dur-fade, 240ms);
+}
+
+.k-stage__drawing[data-fade] {
+  animation: k-stage-in var(--k-dur-fade, 240ms) linear both;
+}
+
+.k-stage__drawing[data-fade="out"] {
+  animation-name: k-stage-out;
+}
+
+@keyframes k-stage-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes k-stage-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Drag sideways to turn; the page still scrolls up and down. */
+.k-stage[data-grab] {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.k-stage[data-grab]:active {
+  cursor: grabbing;
+}
+
+/* A shadow that reaches the edge of the canvas fades out instead of ending. */
+.k-stage__canvas[data-fade] {
+  -webkit-mask-image: linear-gradient(#000 90%, transparent);
+  mask-image: linear-gradient(#000 90%, transparent);
+}

@@ -1,0 +1,11 @@
+.k-balloons {
+  width: 100%;
+  aspect-ratio: 600 / 320;
+  font-family: var(--k-font-ui, system-ui, sans-serif);
+}
+
+/* Balloons that are let go leave through a soft edge, not a hard one. */
+.k-balloons .k-stage__canvas {
+  -webkit-mask-image: linear-gradient(transparent, #000 9%);
+  mask-image: linear-gradient(transparent, #000 9%);
+}
