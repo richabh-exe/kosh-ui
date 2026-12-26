@@ -20,6 +20,15 @@ export interface ShutterRevealProps extends KoshComponentProps<ShutterImage> {
   onLoadError?: (src: string) => void;
 }
 
+/**
+ * Strip i of n leaves after this delay. The gaps shrink along the wave, so
+ * the strips read as one gesture gathering speed, not a metronome.
+ */
+function delay(i: number, n: number) {
+  const t = i / (n - 1);
+  return Math.round(220 * (1 - (1 - t) * (1 - t))) + "ms";
+}
+
 export function ShutterReveal({
   data,
   direction = "up",
@@ -113,8 +122,10 @@ export function ShutterReveal({
         <span className="k-shutter__error">{alt || "Image unavailable"}</span>
       ) : (
         <span
+          key={"base:" + image.src}
           className="k-shutter__base"
           aria-hidden="true"
+          data-revealing={cover && level === "full" ? "" : undefined}
           style={{ backgroundImage: "url(" + JSON.stringify(image.src) + ")" }}
         />
       )}
@@ -126,8 +137,7 @@ export function ShutterReveal({
               className="k-shutter__strip"
               style={
                 {
-                  "--ks-delay":
-                    (reverse ? count - 1 - i : i) * (260 / (count - 1)) + "ms",
+                  "--ks-delay": delay(reverse ? count - 1 - i : i, count),
                 } as CSSProperties
               }
             >

@@ -37,6 +37,42 @@ export function HoloCard({
 }: HoloCardProps) {
   const level = useMotionLevel(motion);
   const [back, flip] = useState(false);
+  // What changed last, so only a real change replays: the foil being
+  // replaced (it fades out over the new one) and how many prints and flips.
+  const text = [
+    data.title,
+    data.subtitle,
+    data.serial,
+    data.label,
+    data.detail,
+  ].join("|");
+  const [shown, setShown] = useState({
+    finish,
+    text,
+    ghost: "",
+    prints: 0,
+    inks: 0,
+    flips: 0,
+    back,
+    full: false,
+  });
+  if (shown.finish !== finish || shown.text !== text || shown.back !== back)
+    setShown({
+      finish,
+      text,
+      // Only a change seen at full motion leaves a fading foil behind.
+      ghost:
+        shown.finish !== finish
+          ? level === "full"
+            ? shown.finish
+            : ""
+          : shown.ghost,
+      prints: shown.prints + (shown.text !== text ? 1 : 0),
+      inks: shown.inks + (shown.finish !== finish ? 1 : 0),
+      flips: shown.flips + (shown.back !== back ? 1 : 0),
+      back,
+      full: level === "full",
+    });
   const plane = useRef<HTMLSpanElement>(null);
   const strength = Number.isFinite(tilt) ? Math.min(25, Math.max(0, tilt)) : 14;
   const settle = useEffectEvent(() => onSettle?.());
@@ -81,6 +117,7 @@ export function HoloCard({
     <button
       type="button"
       data-motion={level}
+      data-flip={shown.flips && shown.full ? shown.flips % 2 : undefined}
       data-tone={tone}
       data-finish={finish}
       className={["k-holo", className].filter(Boolean).join(" ")}
@@ -107,18 +144,40 @@ export function HoloCard({
               className={"k-holo__face" + (reverse ? " k-holo__back" : "")}
             >
               <span className="k-holo__foil" />
-              <span className="k-holo__top">
+              {shown.ghost && level === "full" && (
+                <span
+                  key={shown.ghost + shown.prints}
+                  className="k-holo__foil k-holo__ghost"
+                  data-finish={shown.ghost}
+                  onAnimationEnd={() =>
+                    setShown((v) => (v.ghost ? { ...v, ghost: "" } : v))
+                  }
+                />
+              )}
+              <span
+                className="k-holo__top"
+                key={"top" + shown.inks}
+                data-ink={shown.inks && shown.full ? "" : undefined}
+              >
                 <span>{data.label}</span>
                 <span className="k-holo__star" aria-hidden="true">
                   ✳
                 </span>
               </span>
               {reverse ? (
-                <span className="k-holo__detail">{data.detail}</span>
+                <span
+                  className="k-holo__detail"
+                  key={"detail" + shown.prints}
+                  data-print={shown.prints && shown.full ? "" : undefined}
+                >
+                  {data.detail}
+                </span>
               ) : (
                 <>
                   <svg
                     className="k-holo__seal"
+                    key={"seal" + shown.inks}
+                    data-ink={shown.inks && shown.full ? "" : undefined}
                     aria-hidden="true"
                     viewBox="-106 -106 212 212"
                     fill="none"
@@ -136,13 +195,21 @@ export function HoloCard({
                       />
                     ))}
                   </svg>
-                  <span className="k-holo__copy" key={data.title}>
+                  <span
+                    className="k-holo__copy"
+                    key={"copy" + shown.prints}
+                    data-print={shown.prints && shown.full ? "" : undefined}
+                  >
                     <strong>{data.title}</strong>
                     <span>{data.subtitle}</span>
                   </span>
                 </>
               )}
-              <span className="k-holo__bottom">
+              <span
+                className="k-holo__bottom"
+                key={"line" + shown.prints}
+                data-print={shown.prints && shown.full ? "" : undefined}
+              >
                 <span>{data.serial}</span>
                 <i />
                 <span>

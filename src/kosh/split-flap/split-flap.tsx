@@ -112,7 +112,10 @@ export function SplitFlap({
                   key={board.serial}
                   style={
                     {
-                      "--kf-delay": Math.min(360, delay * changed++) + "ms",
+                      // Gaps shrink along the row: one gesture, not a metronome.
+                      "--kf-delay":
+                        Math.round(Math.min(360, delay * (changed++) ** 0.85)) +
+                        "ms",
                     } as CSSProperties
                   }
                 >

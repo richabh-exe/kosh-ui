@@ -16,6 +16,10 @@ export interface PrismTideProps extends KoshComponentProps<PrismData> {
   interactive?: boolean;
 }
 
+// Server and browser trig can differ in the last digit: round anything that
+// reaches the HTML, or hydration fails.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
 export function PrismTide({
   children,
   data,
@@ -46,25 +50,48 @@ export function PrismTide({
       loading = false;
     let render: ReturnType<typeof import("./shader").makeTide>;
     let frame = 0,
-      started = 0;
+      started = 0,
+      last = 0;
     let x = 0,
       y = 0,
       dx = 0,
       dy = 0;
+    // An update eases from what is on screen: colours blend and the phase
+    // glides while the ripple runs, instead of snapping on the first frame.
+    let shown = phaseRef.current,
+      fromPhase = shown,
+      toPhase = shown;
+    let mixed: number[][] = [],
+      fromColors: number[][] = [],
+      toColors: number[][] = [];
     function paint(now: number) {
       frame = 0;
       if (!render || !layer || !visible || document.hidden) return;
       const ratio = Math.min(1, Math.max(0, (now - started) / 480));
-      x += (dx - x) * 0.18;
-      y += (dy - y) * 0.18;
-      render.draw(x, y, phaseRef.current, ratio);
+      const eased = 1 - (1 - ratio) ** 4;
+      // Pointer smoothing by elapsed time, the same at 60 Hz and 120 Hz.
+      const pull = 1 - Math.exp(-Math.min(0.064, (now - last) / 1000) * 12);
+      last = now;
+      x += (dx - x) * pull;
+      y += (dy - y) * pull;
+      shown = fromPhase + (toPhase - fromPhase) * eased;
+      mixed = toColors.map((to, i) =>
+        to.map(
+          (c, j) =>
+            (fromColors[i]?.[j] ?? c) + (c - (fromColors[i]?.[j] ?? c)) * eased,
+        ),
+      );
+      render.colors(mixed);
+      render.draw(x, y, shown, ratio);
       layer.dataset.ready = "true";
       if (ratio < 1 || Math.abs(dx - x) + Math.abs(dy - y) > 0.002)
         frame = requestAnimationFrame(paint);
     }
     function queue() {
-      if (!frame && render && visible && !document.hidden)
+      if (!frame && render && visible && !document.hidden) {
+        last = performance.now();
         frame = requestAnimationFrame(paint);
+      }
     }
     function reset() {
       dx = dy = 0;
@@ -77,14 +104,22 @@ export function PrismTide({
       dy = (event.clientY - box.top) / box.height - 0.5;
       queue();
     }
+    function rgb(value: string) {
+      const n = parseInt(value.trim().replace("#", ""), 16);
+      return Number.isFinite(n)
+        ? [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
+        : [0, 0, 0];
+    }
     function update() {
       if (!host || !render) return;
       const style = getComputedStyle(host);
-      render.colors(
-        ["--kt-dark", "--kt-mid", "--kt-light"].map((name) =>
-          style.getPropertyValue(name).trim(),
-        ),
+      const next = ["--kt-dark", "--kt-mid", "--kt-light"].map((name) =>
+        rgb(style.getPropertyValue(name)),
       );
+      fromColors = mixed.length ? mixed : next;
+      toColors = next;
+      fromPhase = shown;
+      toPhase = phaseRef.current;
       started = performance.now();
       queue();
     }
@@ -164,14 +199,15 @@ export function PrismTide({
         className="k-tide__print"
         aria-hidden="true"
         style={{
-          transform: "translateY(" + Math.sin(phase * Math.PI * 2) * 6 + "%)",
+          transform:
+            "translateY(" + round(Math.sin(phase * Math.PI * 2) * 6) + "%)",
         }}
       />
       {level === "full" && <canvas aria-hidden="true" ref={canvas} />}
       <div
         className="k-tide__shade"
         aria-hidden="true"
-        style={{ opacity: 0.18 + 0.12 * Math.cos(phase * Math.PI * 2) }}
+        style={{ opacity: round(0.18 + 0.12 * Math.cos(phase * Math.PI * 2)) }}
       />
       {children}
     </div>

@@ -56,6 +56,8 @@ export function KineticSculpture({
     tilt: number;
   } | null>(null);
   const pose = useRef({ turn: 0, tilt: 0 });
+  // Recent pointer samples, to read the flick speed on release.
+  const trail = useRef<{ x: number; t: number }[]>([]);
   const frame = useRef(0);
   const [active, setActive] = useState(false);
   const [requested, setRequested] = useState(false);
@@ -143,6 +145,37 @@ export function KineticSculpture({
     }
     frame.current = requestAnimationFrame(step);
   }
+  // Let go mid-drag and the sculpture keeps turning, slowing like a heavy
+  // object on a bearing. The speed is read from the last ~80 ms of the drag,
+  // or the last two samples when a busy page spaced them further apart.
+  function coast() {
+    const now = performance.now();
+    const samples = trail.current;
+    trail.current = [];
+    const last = samples[samples.length - 1];
+    // Held still before letting go: no flick.
+    if (!last || now - last.t > 100) return false;
+    const first =
+      samples.find((p) => p !== last && last.t - p.t <= 80) ??
+      samples[samples.length - 2];
+    if (!first || last.t === first.t || last.t - first.t > 200) return false;
+    const ms = Math.max(8, last.t - first.t);
+    let speed = ((last.x - first.x) / ms) * 0.011; // radians per ms
+    if (Math.abs(speed) < 0.0004) return false;
+    speed = Math.max(-0.02, Math.min(0.02, speed));
+    cancelAnimationFrame(frame.current);
+    let then = now;
+    function step(time: number) {
+      const dt = Math.min(64, time - then);
+      then = time;
+      speed *= Math.exp(-dt / 380);
+      draw(pose.current.turn + speed * dt, pose.current.tilt);
+      if (Math.abs(speed) > 0.00005)
+        frame.current = requestAnimationFrame(step);
+    }
+    frame.current = requestAnimationFrame(step);
+    return true;
+  }
   const live = level === "full" && !flat;
   const locked = data !== undefined && !onFinishChange;
   return (
@@ -172,12 +205,15 @@ export function KineticSculpture({
           setRequested(true);
           e.currentTarget.setPointerCapture(e.pointerId);
           drag.current = { x: e.clientX, y: e.clientY, ...pose.current };
+          trail.current = [{ x: e.clientX, t: performance.now() }];
         }}
         onPointerMove={(e) => {
           const from = drag.current;
           if (!from || !live) return;
           const x = e.clientX,
             y = e.clientY;
+          trail.current.push({ x, t: performance.now() });
+          if (trail.current.length > 8) trail.current.shift();
           cancelAnimationFrame(frame.current);
           frame.current = requestAnimationFrame(() =>
             draw(
@@ -192,8 +228,17 @@ export function KineticSculpture({
         onPointerUp={(e) => {
           const from = drag.current;
           drag.current = null;
-          if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) < 5)
+          if (!from) return;
+          if (Math.hypot(e.clientX - from.x, e.clientY - from.y) < 5) {
             rotate(1.3);
+            return;
+          }
+          // Land the last move before coasting from it.
+          draw(
+            from.turn + (e.clientX - from.x) * 0.011,
+            from.tilt + (e.clientY - from.y) * 0.006,
+          );
+          coast();
         }}
         onClick={(e) => {
           if (e.detail === 0 || !live) rotate(1.3);

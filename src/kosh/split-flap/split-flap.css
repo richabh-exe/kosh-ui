@@ -107,6 +107,45 @@
   animation: k-flap-land 0.33s cubic-bezier(0.14, 0.75, 0.28, 1)
     calc(var(--kf-delay) + 0.22s) both;
 }
+/* Light: a flap darkens as it turns away from the viewer and brightens as it
+ * lands, and the old lower half falls into its shadow. Opacity only. */
+.k-flap__hinge .k-flap__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--k-flap-shade, #000);
+  opacity: 0;
+}
+.k-flap__fall::after {
+  animation: k-flap-dim 0.22s cubic-bezier(0.5, 0.01, 0.9, 0.6) var(--kf-delay)
+    both;
+}
+.k-flap__hinge > .k-flap__bottom:first-child::after {
+  animation: k-flap-shadow 0.22s cubic-bezier(0.5, 0.01, 0.9, 0.6)
+    var(--kf-delay) both;
+}
+.k-flap__land::after {
+  animation: k-flap-light 0.33s cubic-bezier(0.14, 0.75, 0.28, 1)
+    calc(var(--kf-delay) + 0.22s) both;
+}
+@keyframes k-flap-dim {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes k-flap-shadow {
+  to {
+    opacity: 0.32;
+  }
+}
+@keyframes k-flap-light {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+  }
+}
 @keyframes k-flap-fall {
   from {
     transform: rotateX(0);

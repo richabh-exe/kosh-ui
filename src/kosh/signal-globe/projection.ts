@@ -19,6 +19,11 @@ function project(lat: number, lon: number, center: SignalLocation): Point {
     front * Math.cos(c) + up * Math.sin(c),
   ];
 }
+/** Where `place` sits when `center` faces the viewer: x and y on a unit
+ * disc (y down), z towards the viewer. */
+export function facing(place: SignalLocation, center: SignalLocation): Point {
+  return project(place.latitude, place.longitude, center);
+}
 const xy = (x: number, y: number) =>
   Math.round(1000 * x) / 10 + " " + Math.round(1000 * y) / 10;
 

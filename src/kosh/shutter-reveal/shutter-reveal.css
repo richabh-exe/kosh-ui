@@ -46,15 +46,33 @@
 .k-shutter[data-direction="right"] .k-shutter__cover {
   --ks-shift: translateX(101%);
 }
+/* Each strip shows half a pixel past its edges. Neighbours hold the same
+ * slice of the image there, so the overlap is invisible at rest, and while
+ * the strips move it covers the hairlines that fractional edges leave. */
 .k-shutter__strip {
   position: relative;
   flex: 1 1 0;
-  overflow: hidden;
+  clip-path: inset(0 -0.5px);
+}
+.k-shutter:is([data-direction="left"], [data-direction="right"])
+  .k-shutter__strip {
+  clip-path: inset(-0.5px 0);
 }
 @media (prefers-reduced-motion: no-preference) {
   .k-shutter[data-motion="full"] .k-shutter__strip {
-    animation: k-shutter-lift 570ms cubic-bezier(0.75, 0, 0.19, 1)
-      var(--ks-delay) both;
+    animation: k-shutter-lift 520ms
+      var(--k-ease-in-out, cubic-bezier(0.65, 0, 0.35, 1)) var(--ks-delay) both;
+  }
+  /* Counter-motion: the new picture settles into the frame as the old one
+   * lifts away, so the reveal reads as depth rather than a wipe. */
+  .k-shutter[data-motion="full"] .k-shutter__base[data-revealing] {
+    animation: k-shutter-settle 740ms
+      var(--k-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+}
+@keyframes k-shutter-settle {
+  from {
+    transform: scale(1.06);
   }
 }
 @keyframes k-shutter-lift {

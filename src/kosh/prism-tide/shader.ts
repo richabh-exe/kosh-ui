@@ -71,16 +71,9 @@ export function makeTide(canvas: HTMLCanvasElement) {
     ripple = loc("ripple");
   const palette = ["dark", "mid", "bright"].map(loc);
   return {
-    colors(hex: string[]) {
-      hex.forEach((s, i) => {
-        const n = parseInt(s.slice(1), 16);
-        gl.uniform3f(
-          palette[i],
-          (n >> 16) / 255,
-          ((n >> 8) & 255) / 255,
-          (n & 255) / 255,
-        );
-      });
+    /** Dark, mid and bright, each as [r, g, b] from 0 to 1. */
+    colors(rgb: readonly (readonly number[])[]) {
+      rgb.forEach(([r, g, b], i) => gl.uniform3f(palette[i], r, g, b));
     },
     draw(x: number, y: number, t: number, progress: number) {
       gl.viewport(0, 0, canvas.width, canvas.height);

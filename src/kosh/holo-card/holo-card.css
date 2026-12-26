@@ -1,9 +1,12 @@
-.k-holo {
+.k-holo,
+.k-holo__ghost[data-finish="prism"] {
   --k-holo-ink: #101434;
   --k-holo-a: #a8ddff;
   --k-holo-b: #c1ffce;
   --k-holo-c: #ffbee5;
   --k-holo-d: #aa9bff;
+}
+.k-holo {
   display: block;
   container-type: inline-size;
   width: 100%;
@@ -20,14 +23,16 @@
   color: var(--k-holo-ink);
   -webkit-tap-highlight-color: transparent;
 }
-.k-holo[data-finish="sunset"] {
+.k-holo[data-finish="sunset"],
+.k-holo__ghost[data-finish="sunset"] {
   --k-holo-ink: #46112d;
   --k-holo-a: #ff9781;
   --k-holo-b: #fff2a6;
   --k-holo-c: #ffb2d9;
   --k-holo-d: #ffa166;
 }
-.k-holo[data-finish="graphite"] {
+.k-holo[data-finish="graphite"],
+.k-holo__ghost[data-finish="graphite"] {
   --k-holo-ink: #f6fbff;
   --k-holo-a: #263350;
   --k-holo-b: #354460;
@@ -103,7 +108,8 @@
   );
   opacity: 0.86;
 }
-.k-holo[data-finish="graphite"] .k-holo__foil::after {
+.k-holo[data-finish="graphite"] .k-holo__foil:not(.k-holo__ghost)::after,
+.k-holo__ghost[data-finish="graphite"]::after {
   opacity: 0.21;
 }
 .k-holo__top,
@@ -205,7 +211,24 @@
   .k-holo[data-motion="full"] .k-holo__plane {
     transform: rotateX(calc(-1 * var(--hc-y, 0) * var(--hc-tilt)))
       rotateY(calc(var(--hc-x, 0) * var(--hc-tilt)));
-    transition: transform 0.26s ease-out;
+    transition:
+      transform 0.26s var(--k-ease-out, ease-out),
+      scale var(--k-dur-fast, 150ms) var(--k-ease-out, ease-out);
+  }
+  /* Press: the card gives a little under the finger. */
+  .k-holo[data-motion="full"]:active .k-holo__plane {
+    scale: 0.98;
+  }
+  /* Flip: the card lifts toward you as it turns and settles back down. */
+  .k-holo[data-motion="full"][data-flip="0"] .k-holo__turn {
+    animation: k-holo-lift-a 0.64s var(--k-ease-in-out, ease-in-out);
+  }
+  .k-holo[data-motion="full"][data-flip="1"] .k-holo__turn {
+    animation: k-holo-lift-b 0.64s var(--k-ease-in-out, ease-in-out);
+  }
+  /* A new finish: the old foil fades away over the new one. */
+  .k-holo[data-motion="full"] .k-holo__ghost {
+    animation: k-holo-ghost 0.42s var(--k-ease-out, ease-out) both;
   }
   .k-holo[data-motion="full"] .k-holo__turn {
     transition: transform 0.64s cubic-bezier(0.21, 0.8, 0.24, 1);
@@ -217,13 +240,47 @@
     );
     transition: transform 0.26s ease-out;
   }
-  .k-holo[data-motion="full"] .k-holo__copy {
-    animation: k-holo-print 0.42s ease-out;
+  /* New details print in two beats: the headline, then the small print. */
+  .k-holo[data-motion="full"] :is(.k-holo__copy, .k-holo__detail)[data-print] {
+    animation: k-holo-print 0.42s var(--k-ease-out, ease-out) both;
+  }
+  /* Decoration takes the new ink by fading in, never by a colour snap. */
+  .k-holo[data-motion="full"] [data-ink] {
+    animation: k-holo-ink 0.36s var(--k-ease-out, ease-out) both;
+  }
+  .k-holo[data-motion="full"] .k-holo__bottom[data-print] {
+    animation: k-holo-print-line 0.36s var(--k-ease-out, ease-out) 70ms both;
   }
 }
 @keyframes k-holo-print {
   from {
-    opacity: 0.3;
+    opacity: 0;
     transform: translate3d(0, -42%, 10px);
+  }
+}
+@keyframes k-holo-print-line {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30%, 8px);
+  }
+}
+@keyframes k-holo-ink {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes k-holo-ghost {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes k-holo-lift-a {
+  45% {
+    scale: 1.045;
+  }
+}
+@keyframes k-holo-lift-b {
+  45% {
+    scale: 1.045;
   }
 }

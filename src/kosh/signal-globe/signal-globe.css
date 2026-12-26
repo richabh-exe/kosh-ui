@@ -54,6 +54,9 @@
 .k-globe__rail button:disabled {
   visibility: hidden;
 }
+.k-globe__caption {
+  overflow: hidden;
+}
 .k-globe__rail span,
 .k-globe__rail strong {
   display: block;
@@ -90,20 +93,69 @@
   overflow: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .k-globe[data-motion="full"] .k-globe__progress i {
-    transition: transform 0.62s ease;
+  .k-globe[data-motion="full"] {
+    --kg-turn: 560ms;
+    --kg-ease: var(--k-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   }
-  .k-globe[data-motion="full"] .k-globe__map {
-    animation: k-globe-turn 0.62s cubic-bezier(0.2, 0.8, 0.22, 1);
+  .k-globe[data-motion="full"] .k-globe__progress i {
+    transition: transform var(--kg-turn) var(--kg-ease);
+  }
+  /* Lead: the surface. The new face slides in from where the city lay in
+   * the old view while the old face carries on the same way and fades. */
+  .k-globe[data-motion="full"] .k-globe__map[data-phase] {
+    transition:
+      transform var(--kg-turn) var(--kg-ease),
+      opacity var(--kg-turn) var(--kg-ease);
+  }
+  @starting-style {
+    .k-globe[data-motion="full"] .k-globe__map[data-phase="in"] {
+      transform: translate(var(--kg-x), var(--kg-y));
+      opacity: 0;
+    }
+  }
+  .k-globe[data-motion="full"] .k-globe__map[data-phase="out"] {
+    transform: translate(var(--kg-x), var(--kg-y));
+    opacity: 0;
+    transition-duration: calc(var(--kg-turn) * 0.7);
+  }
+  /* Support: routes go at once and return as the turn lands. */
+  .k-globe[data-motion="full"] .k-globe__routes[data-phase] {
+    transition: opacity 320ms var(--kg-ease) 240ms;
+  }
+  @starting-style {
+    .k-globe[data-motion="full"] .k-globe__routes[data-phase="in"] {
+      opacity: 0;
+    }
+  }
+  .k-globe[data-motion="full"] .k-globe__routes[data-phase="out"] {
+    opacity: 0;
+    transition: opacity 140ms var(--kg-ease);
+  }
+  /* Accent: one ring leaves the beacon as the city arrives, finishing with
+   * the turn so onSettle comes after it. */
+  .k-globe[data-motion="full"] .k-globe__ripple {
+    animation: k-globe-ripple 400ms var(--kg-ease) 160ms both;
+  }
+  .k-globe[data-motion="full"] .k-globe__caption > [data-way] {
+    animation: k-globe-caption var(--k-dur-slide, 380ms) var(--kg-ease);
+  }
+  .k-globe[data-motion="full"] .k-globe__caption > [data-way="-1"] {
+    --kg-from: -12px;
   }
 }
-@keyframes k-globe-turn {
+@keyframes k-globe-ripple {
   from {
-    transform: rotate(-24deg) scale(0.89);
-    opacity: 0.15;
+    transform: scale(1);
+    opacity: 0.75;
   }
   to {
-    transform: none;
-    opacity: 1;
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes k-globe-caption {
+  from {
+    opacity: 0;
+    transform: translateX(var(--kg-from, 12px));
   }
 }

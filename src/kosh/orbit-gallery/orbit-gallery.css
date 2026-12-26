@@ -3,6 +3,14 @@
   max-width: 46rem;
   container-type: inline-size;
   --k-orbit-accent: var(--k-ink, #101327);
+  --ko-turn: 520ms;
+  --ko-at-0: translateZ(0);
+  --ko-at-1: translate3d(80%, 0, -19cqw) rotateY(-36deg);
+  --ko-at-m1: translate3d(-80%, 0, -19cqw) rotateY(36deg);
+  --ko-at-2: translate3d(152%, 0, -43cqw) rotateY(-54deg);
+  --ko-at-m2: translate3d(-152%, 0, -43cqw) rotateY(54deg);
+  --ko-at-3: translate3d(212%, 0, -62cqw) rotateY(-64deg);
+  --ko-at-m3: translate3d(-212%, 0, -62cqw) rotateY(64deg);
   color: var(--k-orbit-accent);
   font-family: var(--k-font-ui, system-ui);
 }
@@ -22,6 +30,14 @@
   user-select: none;
   touch-action: pan-y pinch-zoom;
   cursor: grab;
+  /* The ring fades into the stage instead of ending at a hard edge. */
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 13%,
+    #000 87%,
+    transparent
+  );
 }
 .k-orbit__stage:active {
   cursor: grabbing;
@@ -44,23 +60,84 @@
   height: 100%;
   object-fit: cover;
 }
+/* Depth: pieces further round the ring sit in shadow. */
+.k-orbit__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--k-orbit-shade, #0c0f24);
+  opacity: 0;
+  pointer-events: none;
+}
+.k-orbit__slide:is([data-slot="1"], [data-slot="-1"])::after {
+  opacity: 0.1;
+}
+.k-orbit__slide:is([data-slot="2"], [data-slot="-2"])::after {
+  opacity: 0.24;
+}
+.k-orbit__slide:is([data-slot="3"], [data-slot="-3"])::after {
+  opacity: 0.34;
+}
+/* Places round the ring, as --ko-at-* on the root. ±3 is just past the edge,
+ * where a piece leaving or arriving at the far end of the ring travels.
+ * data-slot is where a piece is going; data-from is where it starts. */
+.k-orbit__slide[data-slot] {
+  transform: var(--ko-at);
+}
+.k-orbit__slide[data-slot="0"] {
+  --ko-at: var(--ko-at-0);
+}
 .k-orbit__slide[data-slot="1"] {
-  transform: translate3d(80%, 0, -19cqw) rotateY(-36deg);
+  --ko-at: var(--ko-at-1);
 }
 .k-orbit__slide[data-slot="-1"] {
-  transform: translate3d(-80%, 0, -19cqw) rotateY(36deg);
+  --ko-at: var(--ko-at-m1);
 }
 .k-orbit__slide[data-slot="2"] {
-  transform: translate3d(152%, 0, -43cqw) rotateY(-54deg);
+  --ko-at: var(--ko-at-2);
 }
 .k-orbit__slide[data-slot="-2"] {
-  transform: translate3d(-152%, 0, -43cqw) rotateY(54deg);
+  --ko-at: var(--ko-at-m2);
+}
+.k-orbit__slide[data-slot="3"] {
+  --ko-at: var(--ko-at-3);
+}
+.k-orbit__slide[data-slot="-3"] {
+  --ko-at: var(--ko-at-m3);
+}
+.k-orbit__slide[data-from="0"] {
+  --ko-from: var(--ko-at-0);
+}
+.k-orbit__slide[data-from="1"] {
+  --ko-from: var(--ko-at-1);
+}
+.k-orbit__slide[data-from="-1"] {
+  --ko-from: var(--ko-at-m1);
+}
+.k-orbit__slide[data-from="2"] {
+  --ko-from: var(--ko-at-2);
+}
+.k-orbit__slide[data-from="-2"] {
+  --ko-from: var(--ko-at-m2);
+}
+.k-orbit__slide[data-from="3"] {
+  --ko-from: var(--ko-at-3);
+}
+.k-orbit__slide[data-from="-3"] {
+  --ko-from: var(--ko-at-m3);
 }
 .k-orbit__slide:not([data-slot="0"]) {
   z-index: 2;
 }
 .k-orbit__slide:is([data-slot="2"], [data-slot="-2"]) {
   z-index: 1;
+}
+/* A copy of a piece leaving round the far side: behind everything, fading. */
+.k-orbit__slide:is([data-slot="3"], [data-slot="-3"], [data-leaving]) {
+  z-index: 0;
+}
+.k-orbit__slide[data-leaving] {
+  opacity: 0;
 }
 .k-orbit__rail {
   display: grid;
@@ -87,6 +164,9 @@
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+.k-orbit__caption {
+  overflow: hidden;
+}
 .k-orbit__rail strong,
 .k-orbit__rail span {
   display: block;
@@ -104,7 +184,38 @@
   min-height: 18px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .k-orbit[data-motion="full"] .k-orbit__slide::after {
+    transition: opacity var(--ko-turn)
+      var(--k-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  /* Arriving round the ring: from just past the edge, out of the shade.
+   * Leaving: from its place, on past the edge. Neither happens on load. */
+  @starting-style {
+    .k-orbit[data-motion="full"] .k-orbit__slide[data-from] {
+      transform: var(--ko-from);
+      opacity: 0;
+    }
+    .k-orbit[data-motion="full"] .k-orbit__slide[data-leaving] {
+      opacity: 1;
+    }
+  }
   .k-orbit[data-motion="full"] .k-orbit__slide {
-    transition: transform 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+      transform var(--ko-turn) var(--k-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      opacity var(--ko-turn) var(--k-ease-out, ease-out);
+  }
+  /* The caption travels with the cards: forward enters from the right. */
+  .k-orbit[data-motion="full"] .k-orbit__caption > [data-way] {
+    animation: k-orbit-caption var(--k-dur-slide, 380ms)
+      var(--k-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .k-orbit[data-motion="full"] .k-orbit__caption > [data-way="-1"] {
+    --ko-caption: -14px;
+  }
+}
+@keyframes k-orbit-caption {
+  from {
+    opacity: 0;
+    transform: translateX(var(--ko-caption, 14px));
   }
 }
